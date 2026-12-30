@@ -26,6 +26,13 @@
         <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#231900" />
         <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#231900" />
 
+        <!-- Edges and shadows are see-through black or white, so they fit on any background -->
+        <SolidColorBrush x:Key="Edge" Color="#1FFFFFFF" />
+        <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#20252D" />
+        <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#1FFFFFFF" />
+        <BoxShadows x:Key="Raised">0 1 1 0 #40000000, 0 2 4 0 #33000000, 0 6 12 -2 #33000000</BoxShadows>
+        <BoxShadows x:Key="Floating">0 1 2 0 #4D000000, 0 6 12 0 #33000000, 0 20 40 -8 #66000000</BoxShadows>
+
         <!-- Icons from lucide.dev (ISC licence) -->
         <StreamGeometry x:Key="IconPaste">M12 14h8 M16 4h2a2 2 0 0 1 2 2v2.37 M17 17l3-3-3-3 M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37 M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z</StreamGeometry>
         <StreamGeometry x:Key="IconFolder">M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z</StreamGeometry>
@@ -33,6 +40,8 @@
         <StreamGeometry x:Key="IconLog">M15 12h-5 M15 8h-5 M19 17V5a2 2 0 0 0-2-2H4 M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3</StreamGeometry>
         <StreamGeometry x:Key="IconDownload">M12 5v14 M19 12l-7 7-7-7</StreamGeometry>
         <StreamGeometry x:Key="IconPause">M8 5v14 M16 5v14</StreamGeometry>
+        <StreamGeometry x:Key="IconPlay">M7 5l12 7-12 7Z</StreamGeometry>
+        <StreamGeometry x:Key="IconCheck">M20 6 9 17l-5-5</StreamGeometry>
         <StreamGeometry x:Key="IconCancel">M18 6 6 18 M6 6l12 12</StreamGeometry>
     </Application.Resources>
 

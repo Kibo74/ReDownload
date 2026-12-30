@@ -1,0 +1,162 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:ReDownload"
+        x:Class="ReDownload.Motion">
+
+    <!-- Every animation in the app. App.axaml.cs leaves this file out if animations are off in Windows,
+         and then everything still works, only without moving.
+
+         Easing "0.23,1,0.32,1" is a strong ease-out: it reacts at once and slows down gently. -->
+
+    <!-- Buttons give a little when pressed -->
+    <Style Selector="Button, ToggleButton.switch">
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.16" Easing="0.23,1,0.32,1" />
+            </Transitions>
+        </Setter>
+    </Style>
+
+    <!-- The switch: the knob slides and gets wider while pressed -->
+    <Style Selector="ToggleButton.switch /template/ Border#Knob">
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.22" Easing="0.23,1,0.32,1" />
+                <DoubleTransition Property="Width" Duration="0:0:0.22" Easing="0.23,1,0.32,1" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="ToggleButton.switch /template/ Border#Track">
+        <Setter Property="Transitions">
+            <Transitions><BrushTransition Property="Background" Duration="0:0:0.18" /></Transitions>
+        </Setter>
+    </Style>
+
+    <!-- The quality pill glides to the choice you click -->
+    <Style Selector="local|SegmentedList:ready /template/ Border#PART_Pill">
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.28" Easing="0.23,1,0.32,1" />
+            </Transitions>
+        </Setter>
+    </Style>
+
+    <!-- Sections open by uncovering their content -->
+    <Style Selector="local|Reveal">
+        <Setter Property="Transitions">
+            <Transitions><DoubleTransition Property="Amount" Duration="0:0:0.28" Easing="0.23,1,0.32,1" /></Transitions>
+        </Setter>
+    </Style>
+
+    <!-- Two icons in one place: one blurs out while the other comes in -->
+    <Style Selector="Panel.swap > :is(Control)">
+        <Setter Property="Transitions">
+            <Transitions>
+                <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+                <EffectTransition Property="Effect" Duration="0:0:0.2" />
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.24" Easing="0.23,1,0.32,1" />
+            </Transitions>
+        </Setter>
+    </Style>
+
+    <!-- The options step back while a download runs -->
+    <Style Selector="StackPanel.options">
+        <Setter Property="Transitions">
+            <Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.25" /></Transitions>
+        </Setter>
+    </Style>
+
+    <!-- A clip handle that was pulled too far springs back when you let go -->
+    <Style Selector="local|ClipTimeline:not(:dragging)">
+        <Setter Property="Transitions">
+            <Transitions><DoubleTransition Property="Pull" Duration="0:0:0.4" Easing="0.23,1,0.32,1" /></Transitions>
+        </Setter>
+    </Style>
+
+    <Style Selector="ProgressBar">
+        <Setter Property="Transitions">
+            <Transitions><DoubleTransition Property="Value" Duration="0:0:0.3" Easing="0.23,1,0.32,1" /></Transitions>
+        </Setter>
+    </Style>
+
+    <!-- Grey shapes breathe while the video is looked up, then the picture settles into their place -->
+    <Style Selector="Border.skeleton[IsVisible=True]">
+        <Style.Animations>
+            <Animation Duration="0:0:0.9" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+                <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+                <KeyFrame Cue="100%"><Setter Property="Opacity" Value="0.45" /></KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+    <Style Selector="Image.picture.loaded">
+        <Style.Animations>
+            <Animation Duration="0:0:0.5" Easing="0.23,1,0.32,1">
+                <KeyFrame Cue="0%">
+                    <Setter Property="Opacity" Value="0" />
+                    <Setter Property="ScaleTransform.ScaleX" Value="1.04" />
+                    <Setter Property="ScaleTransform.ScaleY" Value="1.04" />
+                </KeyFrame>
+                <KeyFrame Cue="100%">
+                    <Setter Property="Opacity" Value="1" />
+                    <Setter Property="ScaleTransform.ScaleX" Value="1" />
+                    <Setter Property="ScaleTransform.ScaleY" Value="1" />
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+
+    <!-- Done: the check mark pops and a ring spreads out from it, once -->
+    <Style Selector="Panel.confirm.on > Border.badge">
+        <Style.Animations>
+            <Animation Duration="0:0:0.45" Easing="0.23,1,0.32,1">
+                <KeyFrame Cue="0%">
+                    <Setter Property="ScaleTransform.ScaleX" Value="0.5" />
+                    <Setter Property="ScaleTransform.ScaleY" Value="0.5" />
+                </KeyFrame>
+                <KeyFrame Cue="45%">
+                    <Setter Property="ScaleTransform.ScaleX" Value="1.18" />
+                    <Setter Property="ScaleTransform.ScaleY" Value="1.18" />
+                </KeyFrame>
+                <KeyFrame Cue="100%">
+                    <Setter Property="ScaleTransform.ScaleX" Value="1" />
+                    <Setter Property="ScaleTransform.ScaleY" Value="1" />
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+    <Style Selector="Panel.confirm.on > Border.ring">
+        <Style.Animations>
+            <Animation Duration="0:0:0.7" Easing="0.23,1,0.32,1">
+                <KeyFrame Cue="0%">
+                    <Setter Property="Opacity" Value="0.8" />
+                    <Setter Property="ScaleTransform.ScaleX" Value="1" />
+                    <Setter Property="ScaleTransform.ScaleY" Value="1" />
+                </KeyFrame>
+                <KeyFrame Cue="100%">
+                    <Setter Property="Opacity" Value="0" />
+                    <Setter Property="ScaleTransform.ScaleX" Value="2.1" />
+                    <Setter Property="ScaleTransform.ScaleY" Value="2.1" />
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+
+    <!-- Settings grows out of its button. Styles.axaml sets the corner it grows from.
+         The dropdowns have no animation on purpose: you open them often, so they should be there at once. -->
+    <Style Selector="FlyoutPresenter">
+        <Style.Animations>
+            <Animation Duration="0:0:0.18" Easing="0.23,1,0.32,1">
+                <KeyFrame Cue="0%">
+                    <Setter Property="Opacity" Value="0" />
+                    <Setter Property="ScaleTransform.ScaleX" Value="0.95" />
+                    <Setter Property="ScaleTransform.ScaleY" Value="0.95" />
+                </KeyFrame>
+                <KeyFrame Cue="100%">
+                    <Setter Property="Opacity" Value="1" />
+                    <Setter Property="ScaleTransform.ScaleX" Value="1" />
+                    <Setter Property="ScaleTransform.ScaleY" Value="1" />
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+</Styles>

@@ -10,6 +10,7 @@ public partial class App : Application
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
+        if (SystemMotion.IsEnabled) Styles.Add(new Motion());
     }
 
     public override void OnFrameworkInitializationCompleted()
@@ -21,4 +22,4 @@ public partial class App : Application
 
         base.OnFrameworkInitializationCompleted();
     }
-}
+}

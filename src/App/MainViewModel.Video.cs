@@ -14,9 +14,10 @@ public sealed partial class MainViewModel
     private CancellationTokenSource? _lookupCancel;
     private Task _lookupTask = Task.CompletedTask;
     private bool _syncingClip;
+    private string? _pictureUrl;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(PreviewText))]
+    [NotifyPropertyChangedFor(nameof(PreviewText), nameof(IsPictureLoading), nameof(IsTitleLoading), nameof(ShowTitle))]
     public partial bool IsLookingUp { get; set; }
 
     [ObservableProperty]
@@ -24,7 +25,7 @@ public sealed partial class MainViewModel
     public partial double DurationSeconds { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CanEditClip), nameof(DownloadText))]
+    [NotifyPropertyChangedFor(nameof(CanEditClip), nameof(MainText))]
     public partial bool CutVideo { get; set; }
 
     // The text boxes and the timeline show the same clip, so each one updates the other
@@ -35,24 +36,34 @@ public sealed partial class MainViewModel
 
     public bool HasDuration => DurationSeconds > 0;
     public bool CanEditClip => CutVideo && CanEdit;
-    public string PreviewText => IsLookingUp ? "Looking up the video…" : "The video's picture shows up here";
+    public bool IsPictureLoading => IsLookingUp && LoadPictures;
+    public string PreviewText =>
+        !LoadPictures ? "Pictures are turned off in Settings"
+        : IsLookingUp ? ""
+        : "The video's picture shows up here";
+    public bool IsTitleLoading => IsLookingUp && VideoTitle is null;
+    public bool ShowTitle => IsLookingUp || VideoTitle is not null;
     public string ClipText => HasDuration && ClipEnd > ClipStart
         ? $"Clip is {Display(ClipEnd - ClipStart)} of {Display(DurationSeconds)}"
         : "";
 
     // The toolkit calls these On...Changed methods whenever the property changes
-    partial void OnUrlChanged(string value)
+    partial void OnUrlChanged(string oldValue, string newValue)
     {
         _lookupCancel?.Cancel();
         _lookupCancel = new CancellationTokenSource();
-        _lookupTask = LookUpAsync(value.Trim(), _lookupCancel.Token);
+        // Someone typing adds one character at a time, so wait until they stop. A pasted link is complete.
+        var isTyping = Math.Abs(newValue.Length - oldValue.Length) <= 1;
+        _lookupTask = LookUpAsync(newValue.Trim(), isTyping ? 400 : 0, _lookupCancel.Token);
     }
 
-    private async Task LookUpAsync(string url, CancellationToken cancel)
+    private async Task LookUpAsync(string url, int delay, CancellationToken cancel)
     {
         VideoTitle = null;
         Thumbnail = null;
+        _pictureUrl = null;
         SavedFile = null;
+        IsDone = false;
         DurationSeconds = 0;
         StartText = EndText = null;
         SetStatus("Paste a link to start.");
@@ -62,7 +73,7 @@ public sealed partial class MainViewModel
         try
         {
             SetStatus("Looking up the video…");
-            await Task.Delay(400, cancel); // wait until the user stops typing
+            await Task.Delay(delay, cancel);
             var info = await _lookup.GetAsync(url, File.Exists(CookiesFile) ? CookiesFile : null, cancel);
 
             VideoTitle = info.Title;
@@ -70,9 +81,8 @@ public sealed partial class MainViewModel
             SyncTimeline();
             if (CanEdit) SetStatus(info.Duration is { } d ? $"Ready to download, {ClipTime.ToDisplay(d)} long." : "Ready to download.");
 
-            var thumbnail = await ThumbnailLoader.LoadAsync(info.ThumbnailUrl, cancel);
-            cancel.ThrowIfCancellationRequested();
-            Thumbnail = thumbnail;
+            _pictureUrl = info.ThumbnailUrl;
+            await LoadPictureAsync(cancel);
         }
         catch (OperationCanceledException)
         {
@@ -83,6 +93,21 @@ public sealed partial class MainViewModel
             if (CanEdit) SetStatus(e.Message, isError: true);
         }
         IsLookingUp = false;
+    }
+
+    private async Task LoadPictureAsync(CancellationToken cancel)
+    {
+        if (!LoadPictures) return;
+        var picture = await ThumbnailLoader.LoadAsync(_pictureUrl, cancel);
+        cancel.ThrowIfCancellationRequested(); // the link may have changed while it was loading
+        if (LoadPictures) Thumbnail = picture; // and so may the setting
+    }
+
+    // Changing the setting also counts for the video that's already on screen
+    partial void OnLoadPicturesChanged(bool value)
+    {
+        if (!value) Thumbnail = null;
+        else if (_lookupCancel is { } lookup && _pictureUrl is not null) _ = LoadPictureAsync(lookup.Token);
     }
 
     private static bool IsLink(string text) =>

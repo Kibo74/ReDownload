@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
@@ -32,7 +33,13 @@ public partial class MainWindow : Window
     private async void OnPaste(object? sender, RoutedEventArgs e)
     {
         if (Clipboard is not null && await Clipboard.TryGetTextAsync() is { } text)
+        {
             Model.Url = text.Trim();
+            // The icon turns into a check mark for a moment
+            PasteIcon.Classes.Add("on");
+            await Task.Delay(1200);
+            PasteIcon.Classes.Remove("on");
+        }
     }
 
     private async void OnBrowseFolder(object? sender, RoutedEventArgs e)

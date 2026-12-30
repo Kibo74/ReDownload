@@ -10,8 +10,8 @@ public sealed record QualityChoice(Quality Value, string Name)
     [
         new(Quality.Best, "Best"),
         new(Quality.P1080, "1080p"),
-        new(Quality.Custom, "Custom"),
         new(Quality.AudioOnly, "MP3"),
+        new(Quality.Custom, "Custom"),
     ];
 
     public override string ToString() => Name;

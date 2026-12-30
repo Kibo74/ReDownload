@@ -13,110 +13,109 @@
         <!-- Left: what to download -->
         <DockPanel Margin="22,18,22,22" LastChildFill="False">
 
-            <StackPanel DockPanel.Dock="Top" Spacing="18" IsEnabled="{Binding CanEdit}">
+            <StackPanel DockPanel.Dock="Top" Classes="options" Spacing="18" IsEnabled="{Binding CanEdit}">
                 <StackPanel Spacing="7">
                     <TextBlock Classes="label" Text="Link" />
                     <TextBox x:Name="UrlBox" Classes="field" Text="{Binding Url}" PlaceholderText="Paste a video link">
                         <TextBox.InnerRightContent>
-                            <Button Classes="quiet" Click="OnPaste" ToolTip.Tip="Paste">
-                                <Viewbox Classes="icon"><Path Classes="icon" Data="{StaticResource IconPaste}" /></Viewbox>
+                            <Button Classes="quiet" Click="OnPaste" ToolTip.Tip="Paste" AutomationProperties.Name="Paste link">
+                                <Panel x:Name="PasteIcon" Classes="swap">
+                                    <Viewbox Classes="icon first"><Path Classes="icon" Data="{StaticResource IconPaste}" /></Viewbox>
+                                    <Viewbox Classes="icon second"><Path Classes="icon" Data="{StaticResource IconCheck}" /></Viewbox>
+                                </Panel>
                             </Button>
                         </TextBox.InnerRightContent>
                     </TextBox>
                 </StackPanel>
 
-                <StackPanel Spacing="7">
-                    <TextBlock Classes="label" Text="Quality" />
-                    <ListBox Classes="segments" ItemsSource="{x:Static local:QualityChoice.All}"
-                             SelectedItem="{Binding Quality}" SelectionMode="AlwaysSelected" />
+                <StackPanel>
+                    <TextBlock Classes="label" Text="Quality" Margin="0,0,0,7" />
+                    <local:SegmentedList ItemsSource="{x:Static local:QualityChoice.All}" AutomationProperties.Name="Quality"
+                                         SelectedItem="{Binding Quality}" SelectionMode="AlwaysSelected" />
 
-                    <StackPanel Spacing="10" Margin="0,5,0,0" IsVisible="{Binding IsCustom}">
-                        <UniformGrid Rows="1" ColumnSpacing="6">
-                            <StackPanel Spacing="5">
-                                <TextBlock Classes="label" Text="Up to" />
-                                <ComboBox Classes="small" ItemsSource="{x:Static local:CustomChoice.Resolutions}"
-                                          SelectedItem="{Binding Resolution}" AutomationProperties.Name="Up to" />
-                            </StackPanel>
-                            <StackPanel Spacing="5">
-                                <TextBlock Classes="label" Text="Codec" />
-                                <ComboBox Classes="small" ItemsSource="{x:Static local:CustomChoice.Codecs}"
-                                          SelectedItem="{Binding Codec}" AutomationProperties.Name="Codec" />
-                            </StackPanel>
-                            <StackPanel Spacing="5">
-                                <TextBlock Classes="label" Text="File type" />
-                                <ComboBox Classes="small" ItemsSource="{x:Static local:CustomChoice.FileTypes}"
-                                          SelectedItem="{Binding FileType}" AutomationProperties.Name="File type" />
-                            </StackPanel>
-                        </UniformGrid>
-                        <TextBox Text="{Binding ExtraOptionsText}" PlaceholderText="More options, like --write-subs"
-                                 FontSize="13" ToolTip.Tip="Any yt-dlp options, written as in a terminal" />
-                    </StackPanel>
+                    <local:Reveal IsOpen="{Binding IsCustom}">
+                        <StackPanel Spacing="10" Margin="0,12,0,0">
+                            <UniformGrid Rows="1" ColumnSpacing="6">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Classes="label" Text="Up to" />
+                                    <ComboBox Classes="small" ItemsSource="{x:Static local:CustomChoice.Resolutions}"
+                                              SelectedItem="{Binding Resolution}" AutomationProperties.Name="Up to" />
+                                </StackPanel>
+                                <StackPanel Spacing="5">
+                                    <TextBlock Classes="label" Text="Codec" />
+                                    <ComboBox Classes="small" ItemsSource="{x:Static local:CustomChoice.Codecs}"
+                                              SelectedItem="{Binding Codec}" AutomationProperties.Name="Codec" />
+                                </StackPanel>
+                                <StackPanel Spacing="5">
+                                    <TextBlock Classes="label" Text="File type" />
+                                    <ComboBox Classes="small" ItemsSource="{x:Static local:CustomChoice.FileTypes}"
+                                              SelectedItem="{Binding FileType}" AutomationProperties.Name="File type" />
+                                </StackPanel>
+                            </UniformGrid>
+                            <TextBox Text="{Binding ExtraOptionsText}" PlaceholderText="More options, like --write-subs"
+                                     FontSize="13" ToolTip.Tip="Any yt-dlp options, written as in a terminal" />
+                        </StackPanel>
+                    </local:Reveal>
                 </StackPanel>
 
                 <StackPanel Spacing="7">
                     <TextBlock Classes="label" Text="Save to" />
                     <TextBox Classes="field" Text="{Binding OutputFolder}">
                         <TextBox.InnerRightContent>
-                            <Button Classes="quiet" Click="OnBrowseFolder" ToolTip.Tip="Choose a folder">
+                            <Button Classes="quiet" Click="OnBrowseFolder" ToolTip.Tip="Choose a folder" AutomationProperties.Name="Choose a folder">
                                 <Viewbox Classes="icon"><Path Classes="icon" Data="{StaticResource IconFolder}" /></Viewbox>
                             </Button>
                         </TextBox.InnerRightContent>
                     </TextBox>
                 </StackPanel>
 
-                <StackPanel Spacing="4">
-                    <DockPanel>
-                        <ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding CutVideo}" OnContent="" OffContent=""
-                                      Width="44" MinWidth="0" AutomationProperties.Name="Cut video" />
-                        <TextBlock Text="Cut video" VerticalAlignment="Center" />
-                    </DockPanel>
-                    <DockPanel IsVisible="{Binding CutVideo}"
-                               ToolTip.Tip="Without this, a clip can start or end a few seconds off.">
-                        <ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding ExactCut}" OnContent="" OffContent=""
-                                      Width="44" MinWidth="0" AutomationProperties.Name="Exact cut" />
-                        <TextBlock Classes="label" Text="Exact cut (slower)" VerticalAlignment="Center" />
-                    </DockPanel>
+                <StackPanel>
+                    <ToggleButton Classes="switch" IsChecked="{Binding CutVideo}" Content="Cut video" />
+                    <local:Reveal IsOpen="{Binding CutVideo}">
+                        <ToggleButton Classes="switch" IsChecked="{Binding ExactCut}" Content="Exact cut (slower)"
+                                      ToolTip.Tip="Without this, a clip can start or end a few seconds off." />
+                    </local:Reveal>
                 </StackPanel>
             </StackPanel>
 
-            <!-- One set of buttons for each state -->
-            <Panel DockPanel.Dock="Bottom">
-                <Button Classes="big accent" Command="{Binding DownloadCommand}" IsDefault="True"
-                        IsVisible="{Binding CanEdit}">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Viewbox Classes="icon"><Path Classes="icon" Data="{StaticResource IconDownload}" /></Viewbox>
-                        <TextBlock Text="{Binding DownloadText}" />
+            <!-- One button that makes room for Cancel while there's something to cancel -->
+            <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto">
+                <Button Classes="big" Classes.accent="{Binding !IsRunning}" Command="{Binding MainActionCommand}"
+                        IsDefault="{Binding CanEdit}">
+                    <!-- Text looks lighter than an icon, so the pair sits a little left to look centred -->
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,5,0">
+                        <Panel Classes="swap" Classes.on="{Binding !CanEdit}">
+                            <Viewbox Classes="icon first"><Path Classes="icon" Data="{StaticResource IconDownload}" /></Viewbox>
+                            <Panel Classes="swap second" Classes.on="{Binding !IsRunning}">
+                                <Viewbox Classes="icon first"><Path Classes="icon" Data="{StaticResource IconPause}" /></Viewbox>
+                                <Viewbox Classes="icon second"><Path Classes="icon" Data="{StaticResource IconPlay}" /></Viewbox>
+                            </Panel>
+                        </Panel>
+                        <TextBlock Text="{Binding MainText}" />
                     </StackPanel>
                 </Button>
-                <Grid ColumnDefinitions="*,*" ColumnSpacing="8" IsVisible="{Binding !CanEdit}">
-                    <Button Classes="big accent" Command="{Binding DownloadCommand}" Content="Resume"
-                            IsVisible="{Binding IsPaused}" />
-                    <Button Classes="big" Command="{Binding PauseCommand}" IsVisible="{Binding !IsPaused}">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Viewbox Classes="icon"><Path Classes="icon" Data="{StaticResource IconPause}" /></Viewbox>
-                            <TextBlock Text="Pause" />
-                        </StackPanel>
-                    </Button>
-                    <Button Grid.Column="1" Classes="big" Command="{Binding CancelCommand}">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
+                <local:Reveal Grid.Column="1" Orientation="Horizontal" IsOpen="{Binding !CanEdit}">
+                    <Button Classes="big" Command="{Binding CancelCommand}" Width="112" Margin="8,0,0,0">
+                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,5,0">
                             <Viewbox Classes="icon"><Path Classes="icon" Data="{StaticResource IconCancel}" /></Viewbox>
                             <TextBlock Text="Cancel" />
                         </StackPanel>
                     </Button>
-                </Grid>
-            </Panel>
+                </local:Reveal>
+            </Grid>
 
             <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="6" Margin="-8,0,0,8">
                 <Button Classes="quiet">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <Viewbox Classes="icon"><Path Classes="icon" Data="{StaticResource IconSettings}" /></Viewbox>
-                        <TextBlock Text="Settings" FontSize="13" />
+                        <TextBlock Text="Settings" FontSize="13" VerticalAlignment="Center" />
                     </StackPanel>
                     <Button.Flyout>
-                        <Flyout Placement="TopEdgeAlignedLeft">
+                        <Flyout Placement="TopEdgeAlignedLeft" OverlayDismissEventPassThrough="True">
                             <StackPanel Width="380" Spacing="7">
                                 <CheckBox Content="Open the video when it's downloaded" IsChecked="{Binding OpenWhenDone}" />
                                 <CheckBox Content="Close ReDownload when it's downloaded" IsChecked="{Binding CloseWhenDone}" />
+                                <CheckBox Content="Show the video's picture" IsChecked="{Binding LoadPictures}" />
                                 <TextBlock Classes="label" Text="Cookies file, for sites that need your login" Margin="0,8,0,0" />
                                 <DockPanel HorizontalSpacing="8" IsEnabled="{Binding CanEdit}">
                                     <Button DockPanel.Dock="Right" Content="Browse" Click="OnBrowseCookies" />
@@ -129,7 +128,7 @@
                 <Button Classes="quiet" Command="{Binding ToggleLogCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <Viewbox Classes="icon"><Path Classes="icon" Data="{StaticResource IconLog}" /></Viewbox>
-                        <TextBlock Text="{Binding LogText}" FontSize="13" />
+                        <TextBlock Text="{Binding LogText}" FontSize="13" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
             </StackPanel>
@@ -139,54 +138,71 @@
         <Border Grid.Column="1" Background="{StaticResource Stage}" CornerRadius="12,0,0,0" Padding="24">
             <Grid RowDefinitions="*,Auto,Auto,Auto" RowSpacing="14">
 
-                <Border CornerRadius="10" ClipToBounds="True" Background="{StaticResource Panel}">
-                    <Panel>
-                        <TextBlock Classes="label" Text="{Binding PreviewText}"
+                <Border Classes="frame">
+                    <Border CornerRadius="10" ClipToBounds="True">
+                        <Panel>
+                            <Border Classes="skeleton" IsVisible="{Binding IsPictureLoading}" />
+                            <TextBlock Classes="label" Text="{Binding PreviewText}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Image Classes="picture" Classes.loaded="{Binding Thumbnail, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                   AutomationProperties.Name="{Binding VideoTitle}" Source="{Binding Thumbnail}" Stretch="UniformToFill"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        <Image Source="{Binding Thumbnail}" Stretch="UniformToFill"
-                               HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        <ListBox x:Name="LogList" ItemsSource="{Binding Log}" IsVisible="{Binding ShowLog}"
-                                 Background="{StaticResource Panel}" FontSize="12">
-                            <ListBox.Styles>
-                                <Style Selector="ListBoxItem">
-                                    <Setter Property="Padding" Value="8,2" />
-                                    <Setter Property="MinHeight" Value="0" />
-                                </Style>
-                            </ListBox.Styles>
-                        </ListBox>
-                    </Panel>
+                            <ListBox x:Name="LogList" ItemsSource="{Binding Log}" IsVisible="{Binding ShowLog}"
+                                     Background="{StaticResource Panel}" FontSize="12">
+                                <ListBox.Styles>
+                                    <Style Selector="ListBoxItem">
+                                        <Setter Property="Padding" Value="8,2" />
+                                        <Setter Property="MinHeight" Value="0" />
+                                    </Style>
+                                </ListBox.Styles>
+                            </ListBox>
+                        </Panel>
+                    </Border>
                 </Border>
 
-                <TextBlock Grid.Row="1" Text="{Binding VideoTitle}" FontSize="18" FontWeight="SemiBold"
-                           TextTrimming="CharacterEllipsis"
-                           IsVisible="{Binding VideoTitle, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <Panel Grid.Row="1" IsVisible="{Binding ShowTitle}" MinHeight="24">
+                    <Border Classes="skeleton" IsVisible="{Binding IsTitleLoading}" CornerRadius="6"
+                            Width="280" Height="20" HorizontalAlignment="Left" />
+                    <local:BalancedTextBlock Text="{Binding VideoTitle}" FontSize="18" FontWeight="SemiBold"
+                                             TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"
+                                             HorizontalAlignment="Left" />
+                </Panel>
 
                 <!-- Choosing a clip -->
-                <StackPanel Grid.Row="2" Spacing="10" IsVisible="{Binding CanEditClip}">
-                    <local:ClipTimeline Duration="{Binding DurationSeconds}"
-                                        Start="{Binding ClipStart}" End="{Binding ClipEnd}"
-                                        IsVisible="{Binding HasDuration}" />
-                    <DockPanel>
-                        <TextBlock DockPanel.Dock="Right" Classes="label" Text="{Binding ClipText}" VerticalAlignment="Center" />
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <TextBox Text="{Binding StartText}" PlaceholderText="Start" Width="90" />
-                            <TextBlock Classes="label" Text="to" VerticalAlignment="Center" />
-                            <TextBox Text="{Binding EndText}" PlaceholderText="End" Width="90" />
-                        </StackPanel>
-                    </DockPanel>
-                </StackPanel>
+                <local:Reveal Grid.Row="2" IsOpen="{Binding CanEditClip}" ClipToBounds="False">
+                    <StackPanel Spacing="10">
+                        <local:ClipTimeline AutomationProperties.Name="Clip. You can also type the times below." Duration="{Binding DurationSeconds}"
+                                            Start="{Binding ClipStart}" End="{Binding ClipEnd}"
+                                            IsVisible="{Binding HasDuration}" />
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Classes="label numbers" Text="{Binding ClipText}" VerticalAlignment="Center" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBox Text="{Binding StartText}" Classes="numbers" PlaceholderText="Start" AutomationProperties.Name="Clip start" Width="90" />
+                                <TextBlock Classes="label" Text="to" VerticalAlignment="Center" />
+                                <TextBox Text="{Binding EndText}" Classes="numbers" PlaceholderText="End" AutomationProperties.Name="Clip end" Width="90" />
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </local:Reveal>
 
                 <!-- Progress and result -->
-                <StackPanel Grid.Row="3" Spacing="10">
-                    <ProgressBar Foreground="{StaticResource Amber}" Value="{Binding Percent}" IsIndeterminate="{Binding IsIndeterminate}"
-                                 IsVisible="{Binding !CanEdit}" />
+                <StackPanel Grid.Row="3">
+                    <local:Reveal IsOpen="{Binding !CanEdit}">
+                        <ProgressBar Margin="0,0,0,10" AutomationProperties.Name="Download progress" Foreground="{StaticResource Amber}" Value="{Binding Percent}" IsIndeterminate="{Binding IsIndeterminate}" />
+                    </local:Reveal>
                     <DockPanel MinHeight="32">
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
                             <Button Content="Show file" Command="{Binding ShowFileCommand}"
                                     IsVisible="{Binding SavedFile, Converter={x:Static ObjectConverters.IsNotNull}}" />
                             <Button Content="Open folder" Command="{Binding OpenFolderCommand}" />
                         </StackPanel>
-                        <TextBlock Text="{Binding Status}" Classes.error="{Binding IsError}" TextWrapping="Wrap"
+                        <Panel DockPanel.Dock="Left" Classes="confirm" Classes.on="{Binding IsDone}" IsVisible="{Binding IsDone}">
+                            <Border Classes="ring" />
+                            <Border Classes="badge">
+                                <Viewbox Width="12" Height="12"><Path Classes="icon" Data="{StaticResource IconCheck}" StrokeThickness="3.5" /></Viewbox>
+                            </Border>
+                        </Panel>
+                        <TextBlock Classes="numbers" Text="{Binding Status}" Classes.error="{Binding IsError}" TextWrapping="Wrap"
                                    VerticalAlignment="Center" Margin="0,0,12,0" />
                     </DockPanel>
                 </StackPanel>

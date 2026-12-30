@@ -24,6 +24,7 @@ public sealed partial class MainViewModel : ObservableObject
     private DownloadOptions? _current;
     private TimeSpan? _clipLength;
     private string? _error;
+    private long _startedAt;
 
     public MainViewModel(Settings settings)
     {
@@ -39,13 +40,14 @@ public sealed partial class MainViewModel : ObservableObject
         ExactCut = settings.ExactCut;
         OpenWhenDone = settings.OpenWhenDone;
         CloseWhenDone = settings.CloseWhenDone;
+        LoadPictures = settings.LoadPictures;
         OutputFolder = settings.OutputFolder ?? DefaultOutputFolder;
         CookiesFile = settings.CookiesFile ?? DefaultCookiesFile;
     }
 
     // What the user fills in
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(DownloadCommand))]
+    [NotifyCanExecuteChangedFor(nameof(DownloadCommand), nameof(MainActionCommand))]
     public partial string Url { get; set; } = "";
 
     [ObservableProperty]
@@ -61,6 +63,10 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial bool ExactCut { get; set; }
     [ObservableProperty] public partial bool OpenWhenDone { get; set; }
     [ObservableProperty] public partial bool CloseWhenDone { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreviewText), nameof(IsPictureLoading))]
+    public partial bool LoadPictures { get; set; }
     [ObservableProperty] public partial string OutputFolder { get; set; }
     [ObservableProperty] public partial string CookiesFile { get; set; }
 
@@ -69,19 +75,30 @@ public sealed partial class MainViewModel : ObservableObject
 
     // What the window shows
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CanEdit), nameof(CanEditClip), nameof(IsPaused))]
-    [NotifyCanExecuteChangedFor(nameof(DownloadCommand), nameof(PauseCommand), nameof(CancelCommand))]
+    [NotifyPropertyChangedFor(nameof(CanEdit), nameof(CanEditClip), nameof(IsRunning), nameof(MainText))]
+    [NotifyCanExecuteChangedFor(nameof(DownloadCommand), nameof(MainActionCommand), nameof(CancelCommand))]
     public partial DownloadState State { get; set; }
 
     // The link and options stay locked while paused, because resuming needs the same ones
     public bool CanEdit => State == DownloadState.Idle;
-    public bool IsPaused => State == DownloadState.Paused;
-    public string DownloadText => CutVideo ? "Download clip" : "Download";
+    public bool IsRunning => State == DownloadState.Running;
 
-    [ObservableProperty] public partial string? VideoTitle { get; set; }
+    // The big button stays the same button and only changes what it does
+    public string MainText => State switch
+    {
+        DownloadState.Running => "Pause",
+        DownloadState.Paused => "Resume",
+        _ => CutVideo ? "Download clip" : "Download",
+    };
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsTitleLoading), nameof(ShowTitle))]
+    public partial string? VideoTitle { get; set; }
+
     [ObservableProperty] public partial Bitmap? Thumbnail { get; set; }
     [ObservableProperty] public partial string Status { get; set; } = "Paste a link to start.";
     [ObservableProperty] public partial bool IsError { get; set; }
+    [ObservableProperty] public partial bool IsDone { get; set; }
     [ObservableProperty] public partial double Percent { get; set; }
     [ObservableProperty] public partial bool IsIndeterminate { get; set; }
 
@@ -118,6 +135,8 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         _error = null;
+        IsDone = false;
+        _startedAt = Environment.TickCount64;
         IsIndeterminate = true;
         SetStatus(resuming ? "Resuming…" : "Getting video info…");
         State = DownloadState.Running;
@@ -129,6 +148,7 @@ public sealed partial class MainViewModel : ObservableObject
             {
                 Percent = 100;
                 SetStatus("Done.");
+                IsDone = true;
                 State = DownloadState.Idle;
                 Finish();
             }
@@ -164,8 +184,16 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     // Stopping yt-dlp leaves its unfinished files, and that's all a pause needs
-    [RelayCommand(CanExecute = nameof(CanPause))]
     private void Pause() => DownloadCommand.Cancel();
+
+    // The big button: download, pause or resume
+    [RelayCommand(CanExecute = nameof(CanDoMainAction))]
+    private void MainAction()
+    {
+        if (State != DownloadState.Running) DownloadCommand.Execute(null);
+        // Ignore the second half of a double-click on Download
+        else if (Environment.TickCount64 - _startedAt > 500) Pause();
+    }
 
     /// <summary>Stops everything before the window closes.</summary>
     public async Task ShutDownAsync()
@@ -245,6 +273,7 @@ public sealed partial class MainViewModel : ObservableObject
         ExactCut = ExactCut,
         OpenWhenDone = OpenWhenDone,
         CloseWhenDone = CloseWhenDone,
+        LoadPictures = LoadPictures,
         // Defaults are saved as null, so they stay right if the app is moved
         OutputFolder = OutputFolder == DefaultOutputFolder ? null : OutputFolder,
         CookiesFile = CookiesFile == DefaultCookiesFile ? null : CookiesFile,
@@ -253,6 +282,7 @@ public sealed partial class MainViewModel : ObservableObject
     private bool CanDownload() => State != DownloadState.Running && !string.IsNullOrWhiteSpace(Url);
     // ffmpeg downloads clips and can't continue a half-finished one
     private bool CanPause() => State == DownloadState.Running && _current is { IsClip: false };
+    private bool CanDoMainAction() => State == DownloadState.Running ? CanPause() : CanDownload();
     private bool CanCancel() => State != DownloadState.Idle;
 
     [RelayCommand]
