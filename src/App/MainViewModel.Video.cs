@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ReDownload.Core;
 
@@ -46,6 +47,29 @@ public sealed partial class MainViewModel
     public string ClipText => HasDuration && ClipEnd > ClipStart
         ? $"Clip is {Display(ClipEnd - ClipStart)} of {Display(DurationSeconds)}"
         : "";
+
+    // A link that arrived during a download. It has to wait, because a download needs its own link to resume.
+    [ObservableProperty] public partial string? NextLink { get; set; }
+
+    /// <summary>Fills in a link that came from outside the window. Anything that isn't a link is ignored.</summary>
+    public void OpenLink(string link)
+    {
+        link = link.Trim();
+        if (!IsLink(link)) return;
+        if (CanEdit) Url = link;
+        else NextLink = link;
+    }
+
+    partial void OnStateChanged(DownloadState value)
+    {
+        if (value != DownloadState.Idle || NextLink is not { } link) return;
+        // Later, so that Finish() still has the finished video to open
+        Dispatcher.UIThread.Post(() =>
+        {
+            NextLink = null;
+            OpenLink(link);
+        });
+    }
 
     // The toolkit calls these On...Changed methods whenever the property changes
     partial void OnUrlChanged(string oldValue, string newValue)

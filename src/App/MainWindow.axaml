@@ -3,7 +3,7 @@
         xmlns:local="using:ReDownload"
         x:Class="ReDownload.MainWindow"
         x:DataType="local:MainViewModel"
-        Title="ReDownload"
+        Title="ReDownload" Icon="/icon.ico"
         Width="900" Height="620" MinWidth="820" MinHeight="600"
         Background="{StaticResource Panel}"
         WindowStartupLocation="CenterScreen">
@@ -187,6 +187,9 @@
 
                 <!-- Progress and result -->
                 <StackPanel Grid.Row="3">
+                    <TextBlock Classes="label" Text="{Binding NextLink, StringFormat='Next: {0}'}" Margin="0,0,0,10"
+                               TextTrimming="CharacterEllipsis"
+                               IsVisible="{Binding NextLink, Converter={x:Static ObjectConverters.IsNotNull}}" />
                     <local:Reveal IsOpen="{Binding !CanEdit}">
                         <ProgressBar Margin="0,0,0,10" AutomationProperties.Name="Download progress" Foreground="{StaticResource Amber}" Value="{Binding Percent}" IsIndeterminate="{Binding IsIndeterminate}" />
                     </local:Reveal>

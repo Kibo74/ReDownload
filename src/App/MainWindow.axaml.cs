@@ -30,6 +30,12 @@ public partial class MainWindow : Window
 
     private MainViewModel Model => (MainViewModel)DataContext!;
 
+    public void BringToFront()
+    {
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        Activate();
+    }
+
     private async void OnPaste(object? sender, RoutedEventArgs e)
     {
         if (Clipboard is not null && await Clipboard.TryGetTextAsync() is { } text)

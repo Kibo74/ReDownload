@@ -8,6 +8,9 @@ public sealed class YtDlp(string exePath)
     public async Task<int> RunAsync(
         IEnumerable<string> args, Action<string> onLine, CancellationToken cancel)
     {
+        if (!File.Exists(exePath))
+            throw new FileNotFoundException($"{Path.GetFileName(exePath)} is missing. Put it in {Path.GetDirectoryName(exePath)}");
+
         // yt-dlp.exe unpacks itself into the temp folder and can't clean up if it's stopped early,
         // so each run gets its own temp folder that we delete afterwards
         var temp = Directory.CreateTempSubdirectory("redownload-").FullName;

@@ -20,6 +20,8 @@ You need Windows, the [.NET 10 SDK](https://dotnet.microsoft.com/download), and 
 3. Put `ffmpeg.exe` and `ffprobe.exe` in it, together with their `.dll` files if you use a shared build. yt-dlp's documentation links to [builds that work with it](https://github.com/yt-dlp/FFmpeg-Builds).
 4. Run `dotnet run --project src/App`.
 
+To make a `ReDownload.exe` that also runs on computers without .NET, run `dotnet publish src/App -o publish`. It ends up in the `publish` folder together with your `tools`, but without `cookies.txt`.
+
 Some sites need your login. For those, export your cookies in Netscape format and choose the file under Settings. A cookies file works like a password, so never share it or commit it. Git ignores the `tools` folder for that reason.
 
 ## How it's built

@@ -4,6 +4,18 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <!-- dotnet publish src/App -o publish
+       Makes one ReDownload.exe that also works on computers without .NET -->
+  <PropertyGroup Condition="'$(_IsPublishing)' == 'true'">
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
   </PropertyGroup>
 
   <ItemGroup>
@@ -24,5 +36,14 @@
 
   <ItemGroup>
     <None Include="../../tools/**" LinkBase="tools" CopyToOutputDirectory="PreserveNewest" />
+    <!-- cookies.txt is your login, so it never goes into a published app -->
+    <None Update="../../tools/cookies*" CopyToPublishDirectory="Never" />
+    <AvaloniaResource Include="icon.ico" />
   </ItemGroup>
+  <!-- .pdb files help with debugging and add 100 MB, so they stay out of the published app -->
+  <Target Name="LeaveOutSymbols" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
 </Project>

@@ -180,7 +180,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         // If the video can't be opened, the window stays so the user can read why
         var opened = !OpenWhenDone || SavedFile is null || TryOpen(SavedFile);
-        if (CloseWhenDone && opened) CloseRequested?.Invoke();
+        if (CloseWhenDone && opened && NextLink is null) CloseRequested?.Invoke();
     }
 
     // Stopping yt-dlp leaves its unfinished files, and that's all a pause needs
@@ -198,6 +198,7 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>Stops everything before the window closes.</summary>
     public async Task ShutDownAsync()
     {
+        NextLink = null;
         _lookupCancel?.Cancel();
         await _lookupTask;
         IsLookingUp = false;
