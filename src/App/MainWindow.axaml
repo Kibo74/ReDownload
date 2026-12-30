@@ -1,0 +1,196 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:ReDownload"
+        x:Class="ReDownload.MainWindow"
+        x:DataType="local:MainViewModel"
+        Title="ReDownload"
+        Width="900" Height="620" MinWidth="820" MinHeight="600"
+        Background="{StaticResource Panel}"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid ColumnDefinitions="300,*">
+
+        <!-- Left: what to download -->
+        <DockPanel Margin="22,18,22,22" LastChildFill="False">
+
+            <StackPanel DockPanel.Dock="Top" Spacing="18" IsEnabled="{Binding CanEdit}">
+                <StackPanel Spacing="7">
+                    <TextBlock Classes="label" Text="Link" />
+                    <TextBox x:Name="UrlBox" Classes="field" Text="{Binding Url}" PlaceholderText="Paste a video link">
+                        <TextBox.InnerRightContent>
+                            <Button Classes="quiet" Click="OnPaste" ToolTip.Tip="Paste">
+                                <Viewbox Classes="icon"><Path Classes="icon" Data="{StaticResource IconPaste}" /></Viewbox>
+                            </Button>
+                        </TextBox.InnerRightContent>
+                    </TextBox>
+                </StackPanel>
+
+                <StackPanel Spacing="7">
+                    <TextBlock Classes="label" Text="Quality" />
+                    <ListBox Classes="segments" ItemsSource="{x:Static local:QualityChoice.All}"
+                             SelectedItem="{Binding Quality}" SelectionMode="AlwaysSelected" />
+
+                    <StackPanel Spacing="10" Margin="0,5,0,0" IsVisible="{Binding IsCustom}">
+                        <UniformGrid Rows="1" ColumnSpacing="6">
+                            <StackPanel Spacing="5">
+                                <TextBlock Classes="label" Text="Up to" />
+                                <ComboBox Classes="small" ItemsSource="{x:Static local:CustomChoice.Resolutions}"
+                                          SelectedItem="{Binding Resolution}" AutomationProperties.Name="Up to" />
+                            </StackPanel>
+                            <StackPanel Spacing="5">
+                                <TextBlock Classes="label" Text="Codec" />
+                                <ComboBox Classes="small" ItemsSource="{x:Static local:CustomChoice.Codecs}"
+                                          SelectedItem="{Binding Codec}" AutomationProperties.Name="Codec" />
+                            </StackPanel>
+                            <StackPanel Spacing="5">
+                                <TextBlock Classes="label" Text="File type" />
+                                <ComboBox Classes="small" ItemsSource="{x:Static local:CustomChoice.FileTypes}"
+                                          SelectedItem="{Binding FileType}" AutomationProperties.Name="File type" />
+                            </StackPanel>
+                        </UniformGrid>
+                        <TextBox Text="{Binding ExtraOptionsText}" PlaceholderText="More options, like --write-subs"
+                                 FontSize="13" ToolTip.Tip="Any yt-dlp options, written as in a terminal" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Spacing="7">
+                    <TextBlock Classes="label" Text="Save to" />
+                    <TextBox Classes="field" Text="{Binding OutputFolder}">
+                        <TextBox.InnerRightContent>
+                            <Button Classes="quiet" Click="OnBrowseFolder" ToolTip.Tip="Choose a folder">
+                                <Viewbox Classes="icon"><Path Classes="icon" Data="{StaticResource IconFolder}" /></Viewbox>
+                            </Button>
+                        </TextBox.InnerRightContent>
+                    </TextBox>
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <DockPanel>
+                        <ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding CutVideo}" OnContent="" OffContent=""
+                                      Width="44" MinWidth="0" AutomationProperties.Name="Cut video" />
+                        <TextBlock Text="Cut video" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <DockPanel IsVisible="{Binding CutVideo}"
+                               ToolTip.Tip="Without this, a clip can start or end a few seconds off.">
+                        <ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding ExactCut}" OnContent="" OffContent=""
+                                      Width="44" MinWidth="0" AutomationProperties.Name="Exact cut" />
+                        <TextBlock Classes="label" Text="Exact cut (slower)" VerticalAlignment="Center" />
+                    </DockPanel>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- One set of buttons for each state -->
+            <Panel DockPanel.Dock="Bottom">
+                <Button Classes="big accent" Command="{Binding DownloadCommand}" IsDefault="True"
+                        IsVisible="{Binding CanEdit}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Viewbox Classes="icon"><Path Classes="icon" Data="{StaticResource IconDownload}" /></Viewbox>
+                        <TextBlock Text="{Binding DownloadText}" />
+                    </StackPanel>
+                </Button>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8" IsVisible="{Binding !CanEdit}">
+                    <Button Classes="big accent" Command="{Binding DownloadCommand}" Content="Resume"
+                            IsVisible="{Binding IsPaused}" />
+                    <Button Classes="big" Command="{Binding PauseCommand}" IsVisible="{Binding !IsPaused}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Viewbox Classes="icon"><Path Classes="icon" Data="{StaticResource IconPause}" /></Viewbox>
+                            <TextBlock Text="Pause" />
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="1" Classes="big" Command="{Binding CancelCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Viewbox Classes="icon"><Path Classes="icon" Data="{StaticResource IconCancel}" /></Viewbox>
+                            <TextBlock Text="Cancel" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Panel>
+
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="6" Margin="-8,0,0,8">
+                <Button Classes="quiet">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Viewbox Classes="icon"><Path Classes="icon" Data="{StaticResource IconSettings}" /></Viewbox>
+                        <TextBlock Text="Settings" FontSize="13" />
+                    </StackPanel>
+                    <Button.Flyout>
+                        <Flyout Placement="TopEdgeAlignedLeft">
+                            <StackPanel Width="380" Spacing="7">
+                                <CheckBox Content="Open the video when it's downloaded" IsChecked="{Binding OpenWhenDone}" />
+                                <CheckBox Content="Close ReDownload when it's downloaded" IsChecked="{Binding CloseWhenDone}" />
+                                <TextBlock Classes="label" Text="Cookies file, for sites that need your login" Margin="0,8,0,0" />
+                                <DockPanel HorizontalSpacing="8" IsEnabled="{Binding CanEdit}">
+                                    <Button DockPanel.Dock="Right" Content="Browse" Click="OnBrowseCookies" />
+                                    <TextBox Text="{Binding CookiesFile}" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+                <Button Classes="quiet" Command="{Binding ToggleLogCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Viewbox Classes="icon"><Path Classes="icon" Data="{StaticResource IconLog}" /></Viewbox>
+                        <TextBlock Text="{Binding LogText}" FontSize="13" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Right: the video -->
+        <Border Grid.Column="1" Background="{StaticResource Stage}" CornerRadius="12,0,0,0" Padding="24">
+            <Grid RowDefinitions="*,Auto,Auto,Auto" RowSpacing="14">
+
+                <Border CornerRadius="10" ClipToBounds="True" Background="{StaticResource Panel}">
+                    <Panel>
+                        <TextBlock Classes="label" Text="{Binding PreviewText}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Image Source="{Binding Thumbnail}" Stretch="UniformToFill"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <ListBox x:Name="LogList" ItemsSource="{Binding Log}" IsVisible="{Binding ShowLog}"
+                                 Background="{StaticResource Panel}" FontSize="12">
+                            <ListBox.Styles>
+                                <Style Selector="ListBoxItem">
+                                    <Setter Property="Padding" Value="8,2" />
+                                    <Setter Property="MinHeight" Value="0" />
+                                </Style>
+                            </ListBox.Styles>
+                        </ListBox>
+                    </Panel>
+                </Border>
+
+                <TextBlock Grid.Row="1" Text="{Binding VideoTitle}" FontSize="18" FontWeight="SemiBold"
+                           TextTrimming="CharacterEllipsis"
+                           IsVisible="{Binding VideoTitle, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+                <!-- Choosing a clip -->
+                <StackPanel Grid.Row="2" Spacing="10" IsVisible="{Binding CanEditClip}">
+                    <local:ClipTimeline Duration="{Binding DurationSeconds}"
+                                        Start="{Binding ClipStart}" End="{Binding ClipEnd}"
+                                        IsVisible="{Binding HasDuration}" />
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Classes="label" Text="{Binding ClipText}" VerticalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBox Text="{Binding StartText}" PlaceholderText="Start" Width="90" />
+                            <TextBlock Classes="label" Text="to" VerticalAlignment="Center" />
+                            <TextBox Text="{Binding EndText}" PlaceholderText="End" Width="90" />
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+
+                <!-- Progress and result -->
+                <StackPanel Grid.Row="3" Spacing="10">
+                    <ProgressBar Foreground="{StaticResource Amber}" Value="{Binding Percent}" IsIndeterminate="{Binding IsIndeterminate}"
+                                 IsVisible="{Binding !CanEdit}" />
+                    <DockPanel MinHeight="32">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                            <Button Content="Show file" Command="{Binding ShowFileCommand}"
+                                    IsVisible="{Binding SavedFile, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                            <Button Content="Open folder" Command="{Binding OpenFolderCommand}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding Status}" Classes.error="{Binding IsError}" TextWrapping="Wrap"
+                                   VerticalAlignment="Center" Margin="0,0,12,0" />
+                    </DockPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,63 @@
+using System;
+using System.Linq;
+using Avalonia.Controls;
+using Avalonia.Input.Platform;
+using Avalonia.Interactivity;
+using Avalonia.Platform.Storage;
+
+namespace ReDownload;
+
+/// <summary>Only what needs the window itself: the clipboard, file pickers, scrolling and closing.</summary>
+public partial class MainWindow : Window
+{
+    private bool _closing;
+
+    public MainWindow()
+    {
+        InitializeComponent();
+        Opened += (_, _) =>
+        {
+            UrlBox.Focus();
+            Model.CloseRequested += Close;
+            // Keeps the newest log line in view
+            Model.Log.CollectionChanged += (_, _) =>
+            {
+                if (Model.Log.Count > 0) LogList.ScrollIntoView(Model.Log.Count - 1);
+            };
+        };
+    }
+
+    private MainViewModel Model => (MainViewModel)DataContext!;
+
+    private async void OnPaste(object? sender, RoutedEventArgs e)
+    {
+        if (Clipboard is not null && await Clipboard.TryGetTextAsync() is { } text)
+            Model.Url = text.Trim();
+    }
+
+    private async void OnBrowseFolder(object? sender, RoutedEventArgs e)
+    {
+        var folders = await StorageProvider.OpenFolderPickerAsync(new() { Title = "Save videos to" });
+        if (folders.FirstOrDefault()?.TryGetLocalPath() is { } path) Model.OutputFolder = path;
+    }
+
+    private async void OnBrowseCookies(object? sender, RoutedEventArgs e)
+    {
+        var files = await StorageProvider.OpenFilePickerAsync(new() { Title = "Choose cookies.txt" });
+        if (files.FirstOrDefault()?.TryGetLocalPath() is { } path) Model.CookiesFile = path;
+    }
+
+    // Closing stops yt-dlp first and deletes the files of a running or paused download
+    protected override async void OnClosing(WindowClosingEventArgs e)
+    {
+        base.OnClosing(e);
+        Model.SaveSettings();
+        if (Model.State == DownloadState.Idle && !Model.IsLookingUp) return;
+
+        e.Cancel = true; // stay open until the cleanup is done
+        if (_closing) return;
+        _closing = true;
+        await Model.ShutDownAsync();
+        Close();
+    }
+}

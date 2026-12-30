@@ -1,0 +1,98 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:ReDownload">
+
+    <!-- Selectors work like CSS: "TextBlock.label" is a TextBlock with Classes="label" -->
+    <Style Selector="TextBlock.label">
+        <Setter Property="Foreground" Value="{StaticResource Quiet}" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="TextBlock.error">
+        <Setter Property="Foreground" Value="{StaticResource Danger}" />
+    </Style>
+
+    <!-- Icons are lines on a 24 x 24 grid, and the Viewbox around them sets the size -->
+    <Style Selector="Path.icon">
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Height" Value="24" />
+        <Setter Property="StrokeThickness" Value="2" />
+        <Setter Property="StrokeLineCap" Value="Round" />
+        <Setter Property="StrokeJoin" Value="Round" />
+        <Setter Property="Stroke" Value="{Binding $self.(TextElement.Foreground)}" />
+    </Style>
+    <Style Selector="Viewbox.icon">
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+    </Style>
+
+    <Style Selector="TextBox.field">
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="ComboBox.small">
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="9,5,0,5" />
+    </Style>
+
+    <Style Selector="Button.big">
+        <Setter Property="Height" Value="46" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="Button.quiet">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="8,6" />
+        <Setter Property="Foreground" Value="{StaticResource Quiet}" />
+    </Style>
+
+    <!-- The quality choice is a normal ListBox, laid out in one row -->
+    <Style Selector="ListBox.segments">
+        <Setter Property="Background" Value="{StaticResource Field}" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="3" />
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <UniformGrid Rows="1" />
+            </ItemsPanelTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="ListBox.segments ListBoxItem">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="0,8">
+                    <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                      HorizontalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="#B6BDC8" />
+        <Style Selector="^:pointerover"><Setter Property="Foreground" Value="White" /></Style>
+        <Style Selector="^:focus-visible"><Setter Property="Background" Value="#3A414D" /></Style>
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="{StaticResource Amber}" />
+            <Setter Property="Foreground" Value="{StaticResource OnAmber}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </Style>
+    <Style Selector="ListBox.segments:disabled"><Setter Property="Opacity" Value="0.5" /></Style>
+
+    <Style Selector="local|ClipTimeline">
+        <Setter Property="TrackBrush" Value="{StaticResource Field}" />
+        <Setter Property="AccentBrush" Value="{StaticResource Amber}" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Cursor" Value="SizeWestEast" />
+    </Style>
+</Styles>
