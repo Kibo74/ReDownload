@@ -10,6 +10,7 @@ A Windows desktop app for [yt-dlp](https://github.com/yt-dlp/yt-dlp), built with
 - Cuts a clip with a two-handle timeline or by typing the times
 - Pauses and resumes downloads, and cleans up after cancelled ones
 - Offers best quality, 1080p, MP3, or your own mix of resolution, codec, file type and yt-dlp options
+- Has a dark and a light theme
 
 ## Run it from source
 

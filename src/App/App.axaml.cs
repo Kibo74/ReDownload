@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Avalonia.Styling;
 using Avalonia.Threading;
 using ReDownload.Core;
 
@@ -19,6 +20,13 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var model = new MainViewModel(Settings.Load());
+            void ApplyTheme() => RequestedThemeVariant = model.LightTheme ? ThemeVariant.Light : ThemeVariant.Dark;
+            ApplyTheme();
+            model.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(MainViewModel.LightTheme)) ApplyTheme();
+            };
+
             var window = new MainWindow { DataContext = model };
             desktop.MainWindow = window;
 
@@ -35,4 +43,4 @@ public partial class App : Application
 
         base.OnFrameworkInitializationCompleted();
     }
-}
+}

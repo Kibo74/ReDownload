@@ -41,6 +41,7 @@ public sealed partial class MainViewModel : ObservableObject
         OpenWhenDone = settings.OpenWhenDone;
         CloseWhenDone = settings.CloseWhenDone;
         LoadPictures = settings.LoadPictures;
+        LightTheme = settings.LightTheme;
         OutputFolder = settings.OutputFolder ?? DefaultOutputFolder;
         CookiesFile = settings.CookiesFile ?? DefaultCookiesFile;
     }
@@ -67,6 +68,7 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(PreviewText), nameof(IsPictureLoading))]
     public partial bool LoadPictures { get; set; }
+    [ObservableProperty] public partial bool LightTheme { get; set; }
     [ObservableProperty] public partial string OutputFolder { get; set; }
     [ObservableProperty] public partial string CookiesFile { get; set; }
 
@@ -275,6 +277,7 @@ public sealed partial class MainViewModel : ObservableObject
         OpenWhenDone = OpenWhenDone,
         CloseWhenDone = CloseWhenDone,
         LoadPictures = LoadPictures,
+        LightTheme = LightTheme,
         // Defaults are saved as null, so they stay right if the app is moved
         OutputFolder = OutputFolder == DefaultOutputFolder ? null : OutputFolder,
         CookiesFile = CookiesFile == DefaultCookiesFile ? null : CookiesFile,

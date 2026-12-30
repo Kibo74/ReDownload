@@ -5,7 +5,7 @@
         x:DataType="local:MainViewModel"
         Title="ReDownload" Icon="/icon.ico"
         Width="900" Height="620" MinWidth="820" MinHeight="600"
-        Background="{StaticResource Panel}"
+        Background="{DynamicResource Panel}"
         WindowStartupLocation="CenterScreen">
 
     <Grid ColumnDefinitions="300,*">
@@ -116,6 +116,7 @@
                                 <CheckBox Content="Open the video when it's downloaded" IsChecked="{Binding OpenWhenDone}" />
                                 <CheckBox Content="Close ReDownload when it's downloaded" IsChecked="{Binding CloseWhenDone}" />
                                 <CheckBox Content="Show the video's picture" IsChecked="{Binding LoadPictures}" />
+                                <CheckBox Content="Light theme" IsChecked="{Binding LightTheme}" />
                                 <TextBlock Classes="label" Text="Cookies file, for sites that need your login" Margin="0,8,0,0" />
                                 <DockPanel HorizontalSpacing="8" IsEnabled="{Binding CanEdit}">
                                     <Button DockPanel.Dock="Right" Content="Browse" Click="OnBrowseCookies" />
@@ -135,11 +136,11 @@
         </DockPanel>
 
         <!-- Right: the video -->
-        <Border Grid.Column="1" Background="{StaticResource Stage}" CornerRadius="12,0,0,0" Padding="24">
+        <Border Grid.Column="1" Background="{DynamicResource Stage}" Padding="24">
             <Grid RowDefinitions="*,Auto,Auto,Auto" RowSpacing="14">
 
                 <Border Classes="frame">
-                    <Border CornerRadius="10" ClipToBounds="True">
+                    <Border CornerRadius="2" ClipToBounds="True">
                         <Panel>
                             <Border Classes="skeleton" IsVisible="{Binding IsPictureLoading}" />
                             <TextBlock Classes="label" Text="{Binding PreviewText}"
@@ -148,7 +149,7 @@
                                    AutomationProperties.Name="{Binding VideoTitle}" Source="{Binding Thumbnail}" Stretch="UniformToFill"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
                             <ListBox x:Name="LogList" ItemsSource="{Binding Log}" IsVisible="{Binding ShowLog}"
-                                     Background="{StaticResource Panel}" FontSize="12">
+                                     Background="{DynamicResource Panel}" FontSize="12">
                                 <ListBox.Styles>
                                     <Style Selector="ListBoxItem">
                                         <Setter Property="Padding" Value="8,2" />
@@ -161,7 +162,7 @@
                 </Border>
 
                 <Panel Grid.Row="1" IsVisible="{Binding ShowTitle}" MinHeight="24">
-                    <Border Classes="skeleton" IsVisible="{Binding IsTitleLoading}" CornerRadius="6"
+                    <Border Classes="skeleton" IsVisible="{Binding IsTitleLoading}" CornerRadius="3"
                             Width="280" Height="20" HorizontalAlignment="Left" />
                     <local:BalancedTextBlock Text="{Binding VideoTitle}" FontSize="18" FontWeight="SemiBold"
                                              TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"
@@ -191,7 +192,7 @@
                                TextTrimming="CharacterEllipsis"
                                IsVisible="{Binding NextLink, Converter={x:Static ObjectConverters.IsNotNull}}" />
                     <local:Reveal IsOpen="{Binding !CanEdit}">
-                        <ProgressBar Margin="0,0,0,10" AutomationProperties.Name="Download progress" Foreground="{StaticResource Amber}" Value="{Binding Percent}" IsIndeterminate="{Binding IsIndeterminate}" />
+                        <ProgressBar Margin="0,0,0,10" AutomationProperties.Name="Download progress" Foreground="{StaticResource Accent}" Value="{Binding Percent}" IsIndeterminate="{Binding IsIndeterminate}" />
                     </local:Reveal>
                     <DockPanel MinHeight="32">
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">

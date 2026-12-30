@@ -4,13 +4,13 @@
 
     <!-- Selectors work like CSS: "TextBlock.label" is a TextBlock with Classes="label" -->
     <Style Selector="TextBlock.label">
-        <Setter Property="Foreground" Value="{StaticResource Quiet}" />
+        <Setter Property="Foreground" Value="{DynamicResource Quiet}" />
         <Setter Property="FontSize" Value="13" />
     </Style>
     <!-- Every digit gets the same width, so counting numbers don't wobble -->
     <Style Selector=":is(Control).numbers"><Setter Property="TextElement.FontFeatures" Value="tnum" /></Style>
     <Style Selector="TextBlock.error">
-        <Setter Property="Foreground" Value="{StaticResource Danger}" />
+        <Setter Property="Foreground" Value="{DynamicResource Danger}" />
     </Style>
 
     <!-- Icons are lines on a 24 x 24 grid, and the Viewbox around them sets the size -->
@@ -46,33 +46,32 @@
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="CornerRadius" Value="4" />
     </Style>
     <Style Selector="Button"><Setter Property="RenderTransform" Value="scale(1)" /></Style>
     <Style Selector="Button:pressed"><Setter Property="RenderTransform" Value="scale(0.97)" /></Style>
-    <Style Selector="Button.big.accent"><Setter Property="Effect" Value="drop-shadow(0 4 10 #40000000)" /></Style>
     <Style Selector="Button.quiet">
         <Setter Property="MinHeight" Value="36" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="8,6" />
-        <Setter Property="Foreground" Value="{StaticResource Quiet}" />
+        <Setter Property="Foreground" Value="{DynamicResource Quiet}" />
     </Style>
 
     <!-- The quality choice: a pill behind a row of items. SegmentedList.cs moves the pill. -->
     <Style Selector="local|SegmentedList">
-        <Setter Property="Background" Value="{StaticResource Field}" />
-        <!-- The outer corner is the pill's corner plus the gap (6 + 3), so both curves run parallel -->
-        <Setter Property="CornerRadius" Value="9" />
+        <Setter Property="Background" Value="{DynamicResource Field}" />
+        <!-- The outer corner is the pill's corner plus the gap (3 + 3), so both curves run parallel -->
+        <Setter Property="CornerRadius" Value="6" />
         <Setter Property="Padding" Value="3" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}"
                         Padding="{TemplateBinding Padding}">
                     <Panel x:Name="PART_Track">
-                        <Border x:Name="PART_Pill" HorizontalAlignment="Left" CornerRadius="6"
-                                Background="{StaticResource Amber}" BoxShadow="{StaticResource Raised}" />
+                        <Border x:Name="PART_Pill" HorizontalAlignment="Left" CornerRadius="3"
+                                Background="{DynamicResource Selected}" />
                         <ItemsPresenter x:Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
                     </Panel>
                 </Border>
@@ -87,7 +86,7 @@
     <Style Selector="local|SegmentedList ListBoxItem">
         <Setter Property="Template">
             <ControlTemplate>
-                <Border Background="Transparent" CornerRadius="6" Padding="0,7" BorderThickness="2"
+                <Border Background="Transparent" CornerRadius="3" Padding="0,7" BorderThickness="2"
                         BorderBrush="{TemplateBinding BorderBrush}">
                     <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
                                       HorizontalAlignment="Center" />
@@ -100,10 +99,10 @@
         <Setter Property="FontSize" Value="13" />
         <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="Foreground" Value="#B6BDC8" />
-        <Style Selector="^:pointerover"><Setter Property="Foreground" Value="White" /></Style>
-        <Style Selector="^:focus-visible"><Setter Property="BorderBrush" Value="White" /></Style>
-        <Style Selector="^:selected"><Setter Property="Foreground" Value="{StaticResource OnAmber}" /></Style>
+        <Setter Property="Foreground" Value="{DynamicResource Quiet}" />
+        <Style Selector="^:pointerover"><Setter Property="Foreground" Value="{DynamicResource Text}" /></Style>
+        <Style Selector="^:focus-visible"><Setter Property="BorderBrush" Value="{DynamicResource Text}" /></Style>
+        <Style Selector="^:selected"><Setter Property="Foreground" Value="{DynamicResource Text}" /></Style>
     </Style>
 
     <!-- A switch with its label. The whole row is clickable, not only the small track. -->
@@ -115,9 +114,9 @@
                         Margin="-6,0" Padding="4,7">
                     <DockPanel>
                         <Border x:Name="Track" DockPanel.Dock="Right" Width="40" Height="22" CornerRadius="11"
-                                Background="#3A414D">
+                                Background="{DynamicResource SwitchOff}">
                             <Border x:Name="Knob" Width="16" Height="16" CornerRadius="8" Margin="3" Background="White"
-                                    HorizontalAlignment="Left" BoxShadow="0 1 2 0 #59000000" />
+                                    HorizontalAlignment="Left" />
                         </Border>
                         <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center" />
                     </DockPanel>
@@ -127,13 +126,12 @@
         <!-- Every state needs a transform of the same kind. An animation can't slide to "no transform". -->
         <Style Selector="^ /template/ Border#Knob"><Setter Property="RenderTransform" Value="translateX(0px)" /></Style>
         <Style Selector="^:pressed /template/ Border#Knob"><Setter Property="Width" Value="21" /></Style>
-        <Style Selector="^:checked /template/ Border#Track"><Setter Property="Background" Value="{StaticResource Amber}" /></Style>
+        <Style Selector="^:checked /template/ Border#Track"><Setter Property="Background" Value="{StaticResource Accent}" /></Style>
         <Style Selector="^:checked /template/ Border#Knob">
-            <Setter Property="Background" Value="{StaticResource OnAmber}" />
             <Setter Property="RenderTransform" Value="translateX(18px)" />
         </Style>
         <Style Selector="^:checked:pressed /template/ Border#Knob"><Setter Property="RenderTransform" Value="translateX(13px)" /></Style>
-        <Style Selector="^:focus-visible /template/ Border#Row"><Setter Property="BorderBrush" Value="White" /></Style>
+        <Style Selector="^:focus-visible /template/ Border#Row"><Setter Property="BorderBrush" Value="{DynamicResource Text}" /></Style>
     </Style>
 
     <!-- The options step back while a download runs -->
@@ -155,15 +153,14 @@
         <Setter Property="RenderTransform" Value="scale(1)" />
     </Style>
 
-    <!-- The picture's edge and shadow -->
+    <!-- The picture's edge -->
     <Style Selector="Border.frame">
-        <Setter Property="CornerRadius" Value="11" />
+        <Setter Property="CornerRadius" Value="3" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="BorderBrush" Value="{StaticResource Edge}" />
-        <Setter Property="Background" Value="{StaticResource Panel}" />
-        <Setter Property="BoxShadow" Value="{StaticResource Floating}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Edge}" />
+        <Setter Property="Background" Value="{DynamicResource Panel}" />
     </Style>
-    <Style Selector="Border.skeleton"><Setter Property="Background" Value="{StaticResource Field}" /></Style>
+    <Style Selector="Border.skeleton"><Setter Property="Background" Value="{DynamicResource Field}" /></Style>
 
     <Style Selector="Panel.confirm">
         <Setter Property="Width" Value="22" />
@@ -173,22 +170,22 @@
     </Style>
     <Style Selector="Border.badge">
         <Setter Property="CornerRadius" Value="11" />
-        <Setter Property="Background" Value="{StaticResource Amber}" />
-        <Setter Property="TextElement.Foreground" Value="{StaticResource OnAmber}" />
+        <Setter Property="Background" Value="{StaticResource Accent}" />
+        <Setter Property="TextElement.Foreground" Value="{StaticResource OnAccent}" />
     </Style>
     <Style Selector="Border.ring">
         <Setter Property="CornerRadius" Value="11" />
         <Setter Property="BorderThickness" Value="1.5" />
-        <Setter Property="BorderBrush" Value="{StaticResource Amber}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
         <Setter Property="Opacity" Value="0" />
     </Style>
 
     <!-- Popups grow from the edge nearest to the button that opened them -->
     <Style Selector="FlyoutPresenter">
         <Setter Property="RenderTransformOrigin" Value="0%,100%" />
-        <Setter Property="CornerRadius" Value="12" />
-        <Setter Property="Background" Value="#20252D" />
-        <Setter Property="BorderBrush" Value="{StaticResource Edge}" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Background" Value="{DynamicResource Popup}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Edge}" />
     </Style>
 
     <!-- One click outside closes an open dropdown and also presses what you clicked -->
@@ -197,8 +194,8 @@
     <Style Selector="ListBox#LogList /template/ ScrollViewer"><Setter Property="local:EdgeFade.Size" Value="28" /></Style>
 
     <Style Selector="local|ClipTimeline">
-        <Setter Property="TrackBrush" Value="{StaticResource Field}" />
-        <Setter Property="AccentBrush" Value="{StaticResource Amber}" />
+        <Setter Property="TrackBrush" Value="{DynamicResource Field}" />
+        <Setter Property="AccentBrush" Value="{StaticResource Accent}" />
         <Setter Property="Height" Value="44" />
         <Setter Property="Cursor" Value="SizeWestEast" />
     </Style>

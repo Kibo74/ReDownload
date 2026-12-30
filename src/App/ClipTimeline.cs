@@ -52,11 +52,11 @@ public class ClipTimeline : Control
         // The bar stretches along when a handle is pulled past its end
         var bar = new Rect(new Point(Math.Min(0, left - HandleWidth), 0),
             new Point(Math.Max(Bounds.Width, right + HandleWidth), Bounds.Height));
-        context.DrawRectangle(TrackBrush, null, bar, 8, 8);
+        context.DrawRectangle(TrackBrush, null, bar, 4, 4);
 
         // The handles sit on the outside of the clip, so they can touch but never overlap
         var clip = new Rect(new Point(left - HandleWidth, 0), new Point(right + HandleWidth, Bounds.Height));
-        using (context.PushOpacity(0.2)) context.DrawRectangle(AccentBrush, null, clip, 6, 6);
+        using (context.PushOpacity(0.2)) context.DrawRectangle(AccentBrush, null, clip, 4, 4);
         context.DrawRectangle(AccentBrush, null, clip.WithWidth(HandleWidth), 4, 4);
         context.DrawRectangle(AccentBrush, null, new Rect(clip.Right - HandleWidth, 0, HandleWidth, clip.Height), 4, 4);
     }

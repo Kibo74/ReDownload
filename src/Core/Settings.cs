@@ -12,6 +12,7 @@ public sealed record Settings
     public bool OpenWhenDone { get; init; }
     public bool CloseWhenDone { get; init; }
     public bool LoadPictures { get; init; } = true;
+    public bool LightTheme { get; init; }
     public string? OutputFolder { get; init; }
     public string? CookiesFile { get; init; }
 

@@ -4,51 +4,80 @@
              RequestedThemeVariant="Dark">
 
     <Application.Resources>
-        <SolidColorBrush x:Key="Panel" Color="#191D23" />
-        <SolidColorBrush x:Key="Stage" Color="#111419" />
-        <SolidColorBrush x:Key="Field" Color="#252A33" />
-        <SolidColorBrush x:Key="Quiet" Color="#98A1AD" />
-        <SolidColorBrush x:Key="Amber" Color="#F3B33E" />
-        <SolidColorBrush x:Key="OnAmber" Color="#231900" />
-        <SolidColorBrush x:Key="Danger" Color="#FF8A80" />
-        <!-- The theme makes its accent colour paler in dark mode and puts white text on it. These undo both. -->
-        <SolidColorBrush x:Key="AccentButtonBackground" Color="#F3B33E" />
-        <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#FFC45A" />
-        <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#D99C2B" />
-        <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#F3B33E" />
-        <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FFC45A" />
-        <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#D99C2B" />
-        <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#F3B33E" />
-        <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#FFC45A" />
-        <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#D99C2B" />
-        <SolidColorBrush x:Key="ProgressBarForeground" Color="#F3B33E" />
-        <SolidColorBrush x:Key="AccentButtonForeground" Color="#231900" />
-        <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#231900" />
-        <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#231900" />
+        <ResourceDictionary>
+            <!-- Two sets of colours with the same names. {DynamicResource Panel} picks the one that fits
+                 the current theme, and changes by itself when the theme does. App.axaml.cs sets the theme. -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="Panel" Color="#262626" />
+                    <SolidColorBrush x:Key="Stage" Color="#1C1C1C" />
+                    <SolidColorBrush x:Key="Field" Color="#353535" />
+                    <SolidColorBrush x:Key="Selected" Color="#505050" />
+                    <SolidColorBrush x:Key="SwitchOff" Color="#4A4A4A" />
+                    <SolidColorBrush x:Key="Popup" Color="#2C2C2C" />
+                    <SolidColorBrush x:Key="Edge" Color="#1FFFFFFF" />
+                    <SolidColorBrush x:Key="Text" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="Quiet" Color="#ABABAB" />
+                    <SolidColorBrush x:Key="Danger" Color="#FF9C91" />
+                    <!-- These two names belong to the theme's dropdown -->
+                    <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#2C2C2C" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#1FFFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="Panel" Color="#EFEFEF" />
+                    <SolidColorBrush x:Key="Stage" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="Field" Color="#DEDEDE" />
+                    <SolidColorBrush x:Key="Selected" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="SwitchOff" Color="#8A8A8A" />
+                    <SolidColorBrush x:Key="Popup" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="Edge" Color="#26000000" />
+                    <SolidColorBrush x:Key="Text" Color="#1A1A1A" />
+                    <SolidColorBrush x:Key="Quiet" Color="#5A5A5A" />
+                    <SolidColorBrush x:Key="Danger" Color="#B3261E" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#26000000" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
 
-        <!-- Edges and shadows are see-through black or white, so they fit on any background -->
-        <SolidColorBrush x:Key="Edge" Color="#1FFFFFFF" />
-        <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#20252D" />
-        <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#1FFFFFFF" />
-        <BoxShadows x:Key="Raised">0 1 1 0 #40000000, 0 2 4 0 #33000000, 0 6 12 -2 #33000000</BoxShadows>
-        <BoxShadows x:Key="Floating">0 1 2 0 #4D000000, 0 6 12 0 #33000000, 0 20 40 -8 #66000000</BoxShadows>
+            <!-- The blue is the same in both themes. The long names belong to the theme's own controls,
+                 which would otherwise use a paler blue in dark mode. -->
+            <SolidColorBrush x:Key="Accent" Color="#1A6FC4" />
+            <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonBackground" Color="#1A6FC4" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#2A80D6" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#145BA3" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#1A6FC4" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#2A80D6" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#145BA3" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="ProgressBarForeground" Color="#1A6FC4" />
+            <SolidColorBrush x:Key="AccentButtonForeground" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FFFFFF" />
 
-        <!-- Icons from lucide.dev (ISC licence) -->
-        <StreamGeometry x:Key="IconPaste">M12 14h8 M16 4h2a2 2 0 0 1 2 2v2.37 M17 17l3-3-3-3 M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37 M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z</StreamGeometry>
-        <StreamGeometry x:Key="IconFolder">M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z</StreamGeometry>
-        <StreamGeometry x:Key="IconSettings">M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915 M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0</StreamGeometry>
-        <StreamGeometry x:Key="IconLog">M15 12h-5 M15 8h-5 M19 17V5a2 2 0 0 0-2-2H4 M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3</StreamGeometry>
-        <StreamGeometry x:Key="IconDownload">M12 5v14 M19 12l-7 7-7-7</StreamGeometry>
-        <StreamGeometry x:Key="IconPause">M8 5v14 M16 5v14</StreamGeometry>
-        <StreamGeometry x:Key="IconPlay">M7 5l12 7-12 7Z</StreamGeometry>
-        <StreamGeometry x:Key="IconCheck">M20 6 9 17l-5-5</StreamGeometry>
-        <StreamGeometry x:Key="IconCancel">M18 6 6 18 M6 6l12 12</StreamGeometry>
+            <!-- $Default is whatever the system uses, for computers without Segoe UI -->
+            <FontFamily x:Key="ContentControlThemeFontFamily">Segoe UI, $Default</FontFamily>
+
+            <!-- Icons from lucide.dev (ISC licence) -->
+            <StreamGeometry x:Key="IconPaste">M12 14h8 M16 4h2a2 2 0 0 1 2 2v2.37 M17 17l3-3-3-3 M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37 M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z</StreamGeometry>
+            <StreamGeometry x:Key="IconFolder">M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z</StreamGeometry>
+            <StreamGeometry x:Key="IconSettings">M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915 M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0</StreamGeometry>
+            <StreamGeometry x:Key="IconLog">M15 12h-5 M15 8h-5 M19 17V5a2 2 0 0 0-2-2H4 M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3</StreamGeometry>
+            <StreamGeometry x:Key="IconDownload">M12 5v14 M19 12l-7 7-7-7</StreamGeometry>
+            <StreamGeometry x:Key="IconPause">M8 5v14 M16 5v14</StreamGeometry>
+            <StreamGeometry x:Key="IconPlay">M7 5l12 7-12 7Z</StreamGeometry>
+            <StreamGeometry x:Key="IconCheck">M20 6 9 17l-5-5</StreamGeometry>
+            <StreamGeometry x:Key="IconCancel">M18 6 6 18 M6 6l12 12</StreamGeometry>
+        </ResourceDictionary>
     </Application.Resources>
 
     <Application.Styles>
         <Fluent2Theme>
             <Fluent2Theme.Palettes>
-                <ColorPaletteResources x:Key="Dark" Accent="#F3B33E" />
+                <ColorPaletteResources x:Key="Dark" Accent="#1A6FC4" />
+                <ColorPaletteResources x:Key="Light" Accent="#1A6FC4" />
             </Fluent2Theme.Palettes>
         </Fluent2Theme>
         <StyleInclude Source="/Styles.axaml" />

@@ -55,8 +55,7 @@ SOFTWARE.
 
 | Package | Licence |
 | --- | --- |
-| [Avalonia](https://github.com/AvaloniaUI/Avalonia), including its Desktop, Fluent2 and Inter packages | MIT |
-| [Inter](https://github.com/rsms/inter), the font inside Avalonia.Fonts.Inter | SIL Open Font License 1.1 |
+| [Avalonia](https://github.com/AvaloniaUI/Avalonia), including its Desktop and Fluent2 packages | MIT |
 | [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | MIT |
 
 ## Not included, you download them yourself

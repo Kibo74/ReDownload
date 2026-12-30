@@ -22,7 +22,6 @@
     <PackageReference Include="Avalonia" Version="12.2.2" />
     <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
     <PackageReference Include="Avalonia.Themes.Fluent2" Version="12.2.2" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
     <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
       <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
@@ -35,7 +34,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="../../tools/**" LinkBase="tools" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../tools/**" LinkBase="tools" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
     <!-- cookies.txt is your login, so it never goes into a published app -->
     <None Update="../../tools/cookies*" CopyToPublishDirectory="Never" />
     <AvaloniaResource Include="icon.ico" />
