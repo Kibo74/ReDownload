@@ -1,0 +1,7 @@
+<Project>
+  <!-- Debug information contains the folder the app was built in, and with it your Windows user name.
+       A published app doesn't need it. -->
+  <PropertyGroup Condition="'$(_IsPublishing)' == 'true'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+</Project>
