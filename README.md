@@ -10,6 +10,7 @@ A Windows desktop app for [yt-dlp](https://github.com/yt-dlp/yt-dlp), built with
 - Cuts a clip with a two-handle timeline or by typing the times
 - Pauses and resumes downloads, and cleans up after cancelled ones
 - Offers best quality, 1080p, MP3, or your own mix of resolution, codec, file type and yt-dlp options
+- Updates yt-dlp with one click
 - Has a dark and a light theme
 - Opens links straight from Chrome, with the [extension](extension/README.md) in this repository
 
@@ -25,6 +26,8 @@ You need Windows, the [.NET 10 SDK](https://dotnet.microsoft.com/download), and 
 To make a `ReDownload.exe` that also runs on computers without .NET, run `dotnet publish src/App -o publish`. It ends up in the `publish` folder together with your `tools`, but without `cookies.txt`.
 
 Some sites need your login. For those, export your cookies in Netscape format and choose the file under Settings. A cookies file works like a password, so never share it or commit it. Git ignores the `tools` folder for that reason.
+
+If a site stops working, an old yt-dlp is the most likely reason. **Update yt-dlp** under Settings gets the newest version.
 
 ## Connect it to Chrome
 
@@ -54,7 +57,7 @@ extension → Chrome → BrowserBridge → SingleInstance → MainViewModel.Open
 
 ## Privacy
 
-ReDownload has no account, server, ads or analytics. It connects to the site you paste a link from and to wherever that site keeps its video and picture. Your settings stay on your computer, in `%AppData%\ReDownload\settings.json`.
+ReDownload has no account, server, ads or analytics. It connects to the site you paste a link from and to wherever that site keeps its video and picture. **Update yt-dlp** connects to GitHub. Your settings stay on your computer, in `%AppData%\ReDownload\settings.json`.
 
 The app also tells Chrome where it is, so the extension can open it. For that it writes `%LocalAppData%\ReDownload\browser-bridge.json` and one registry entry each time it starts. To remove both after you delete the app, delete that file and run:
 

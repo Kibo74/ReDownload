@@ -7,6 +7,11 @@ public static class ErrorText
     {
         bool Has(string text) => error.Contains(text, StringComparison.OrdinalIgnoreCase);
 
+        // First, because these can contain "HTTP Error 403" too
+        if (Has("Unable to obtain version info") || Has("Unable to fetch"))
+            return "Couldn't get the update from GitHub. Check your internet connection or try again later.";
+        if (Has("Insufficient permissions to write"))
+            return "yt-dlp isn't allowed to change its own file. Move ReDownload to a folder like Documents.";
         if (Has("You do not have access to this post"))
             return "Patreon says you can't view this post. Your login may have expired, so export a new cookies.txt.";
         if (Has("Netscape format") || Has("Netscape formatted"))

@@ -20,6 +20,7 @@ public sealed partial class MainViewModel
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(PreviewText), nameof(IsPictureLoading), nameof(IsTitleLoading), nameof(ShowTitle))]
+    [NotifyCanExecuteChangedFor(nameof(UpdateYtDlpCommand))]
     public partial bool IsLookingUp { get; set; }
 
     [ObservableProperty]
@@ -99,6 +100,7 @@ public sealed partial class MainViewModel
         {
             SetStatus("Looking up the video…");
             await Task.Delay(delay, cancel);
+            if (UpdateYtDlpCommand.ExecutionTask is { } update) await update.WaitAsync(cancel);
             var info = await _lookup.GetAsync(url, File.Exists(CookiesFile) ? CookiesFile : null, cancel);
 
             VideoTitle = info.Title;

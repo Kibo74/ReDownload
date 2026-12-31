@@ -21,6 +21,7 @@ public sealed partial class MainViewModel : ObservableObject
         Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "ReDownload");
 
     private readonly Downloader _downloader;
+    private readonly Updater _updater;
     private DownloadOptions? _current;
     private TimeSpan? _clipLength;
     private string? _error;
@@ -31,6 +32,7 @@ public sealed partial class MainViewModel : ObservableObject
         var ytDlp = new YtDlp(Path.Combine(Tools, "yt-dlp.exe"));
         _downloader = new Downloader(ytDlp);
         _lookup = new VideoLookup(ytDlp);
+        _updater = new Updater(ytDlp);
 
         Quality = QualityChoice.All.First(choice => choice.Value == settings.Quality);
         Resolution = CustomChoice.Find(CustomChoice.Resolutions, settings.Custom.Resolution);
@@ -78,7 +80,7 @@ public sealed partial class MainViewModel : ObservableObject
     // What the window shows
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanEdit), nameof(CanEditClip), nameof(IsRunning), nameof(MainText))]
-    [NotifyCanExecuteChangedFor(nameof(DownloadCommand), nameof(MainActionCommand), nameof(CancelCommand))]
+    [NotifyCanExecuteChangedFor(nameof(DownloadCommand), nameof(MainActionCommand), nameof(CancelCommand), nameof(UpdateYtDlpCommand))]
     public partial DownloadState State { get; set; }
 
     // The link and options stay locked while paused, because resuming needs the same ones
@@ -176,6 +178,34 @@ public sealed partial class MainViewModel : ObservableObject
             IsIndeterminate = false;
         }
     }
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(DownloadCommand), nameof(MainActionCommand))]
+    public partial bool IsUpdating { get; set; }
+
+    [ObservableProperty] public partial string UpdateText { get; set; } = "Try this when a site stops working.";
+    [ObservableProperty] public partial bool IsUpdateError { get; set; }
+
+    [RelayCommand(CanExecute = nameof(CanUpdate))]
+    private async Task UpdateYtDlpAsync()
+    {
+        IsUpdating = true;
+        IsUpdateError = false;
+        UpdateText = "Updating…";
+        try
+        {
+            UpdateText = await _updater.UpdateAsync(new Progress<string>(Log.Add));
+        }
+        catch (Exception e)
+        {
+            UpdateText = e.Message;
+            IsUpdateError = true;
+        }
+        IsUpdating = false;
+    }
+
+    // yt-dlp can't be replaced while it's working
+    private bool CanUpdate() => State == DownloadState.Idle && !IsLookingUp;
 
     /// <summary>Does what the user picked in Settings for a finished download.</summary>
     private void Finish()
@@ -283,7 +313,7 @@ public sealed partial class MainViewModel : ObservableObject
         CookiesFile = CookiesFile == DefaultCookiesFile ? null : CookiesFile,
     }.Save();
 
-    private bool CanDownload() => State != DownloadState.Running && !string.IsNullOrWhiteSpace(Url);
+    private bool CanDownload() => State != DownloadState.Running && !IsUpdating && !string.IsNullOrWhiteSpace(Url);
     // ffmpeg downloads clips and can't continue a half-finished one
     private bool CanPause() => State == DownloadState.Running && _current is { IsClip: false };
     private bool CanDoMainAction() => State == DownloadState.Running ? CanPause() : CanDownload();
