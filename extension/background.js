@@ -28,17 +28,17 @@ async function openLinkOrExplain(link) {
 
 chrome.runtime.onInstalled.addListener(({ reason }) => {
   chrome.contextMenus.removeAll(() => {
-    const title = "Open in ReDownload";
-    chrome.contextMenus.create({ id: "link", title, contexts: ["link"], targetUrlPatterns: ["http://*/*", "https://*/*"] });
+    // One entry for everything. With one for links and one for pages, a picture inside a link would show both.
     chrome.contextMenus.create({
-      id: "page", title, contexts: ["page", "image", "video", "audio"], documentUrlPatterns: ["http://*/*", "https://*/*"],
+      id: "open", title: "Open in ReDownload", contexts: ["link", "page", "image", "video", "audio"],
+      documentUrlPatterns: ["http://*/*", "https://*/*"],
     });
   });
   if (reason === chrome.runtime.OnInstalledReason.INSTALL) chrome.tabs.create({ url: "connect.html" });
 });
 
-chrome.contextMenus.onClicked.addListener((info) => {
-  openLinkOrExplain(info.menuItemId === "link" ? info.linkUrl : info.pageUrl);
+chrome.contextMenus.onClicked.addListener(({ linkUrl, pageUrl }) => {
+  openLinkOrExplain(isLink(linkUrl) ? linkUrl : pageUrl);
 });
 
 chrome.commands.onCommand.addListener((command, tab) => {
