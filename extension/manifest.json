@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "ReDownload",
+  "version": "1.0.0",
+  "description": "Opens the page or link you choose in the ReDownload app for Windows.",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0cgJfkeCqXMD2ph6ooLWK3uTljL6f8bMbq91/Y4APS8ht+Wb5aDNv5+lRm35liPQfBLhkfgbUEoocw8w6pc680hUpUnFh0w1fNaccOP6xofnBaxaKttkL2WO1YYAhd39m0bRFLUSUyrwM7CETxL1TC2LlgInt8jBHfPEGThtJ/zQkFCTy/+bhy1mdSZBL5GETJc36WUnHJ9YAoVs+HPZ8q8Lg9XUB4EXcK148jVgIaFU/SXQNp75l7N3W/sDhknnyxNtu2vX3oJxSkI66X7sOhp5xHeFChpoJZWAZ/UYNszQiSTAXBPfveLzFtg7v77q2DoUlRuemVnzumjGiRRCGwIDAQAB",
+  "permissions": ["activeTab", "contextMenus", "nativeMessaging"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Open in ReDownload", "default_popup": "popup.html" },
+  "commands": {
+    "open-page": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Open this page in ReDownload"
+    }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

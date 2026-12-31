@@ -34,6 +34,10 @@ public partial class MainWindow : Window
     {
         if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
         Activate();
+        // Windows can refuse to give a program the keyboard when another one is in use.
+        // Being the topmost window for a moment still puts it where you can see it.
+        Topmost = true;
+        Topmost = false;
     }
 
     private async void OnPaste(object? sender, RoutedEventArgs e)

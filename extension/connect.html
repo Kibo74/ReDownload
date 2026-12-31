@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Connect ReDownload</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="connect.css">
+  <script src="connect.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <img src="icons/128.png" width="64" height="64" alt="">
+
+    <section id="steps">
+      <h1>Connect Chrome to the app</h1>
+      <p>The extension hands links to the ReDownload app on this computer. Open the app once, so Chrome knows where it is.</p>
+      <ol>
+        <li>Open <b>ReDownload</b>.</li>
+        <li>Come back to this tab.</li>
+      </ol>
+      <button id="check">Check again</button>
+      <p id="note" class="quiet" role="status"></p>
+    </section>
+
+    <section id="connected" hidden>
+      <h1 tabindex="-1">Chrome is connected</h1>
+      <p>There are three ways to open something in ReDownload:</p>
+      <dl>
+        <dt>The toolbar button</dt>
+        <dd>Opens the page you're on. Pin it from Chrome's puzzle-piece menu.</dd>
+        <dt>Right-click</dt>
+        <dd>On a link, it opens that link. Anywhere else, it opens the page.</dd>
+        <dt id="shortcut">A keyboard shortcut</dt>
+        <dd>Opens the page you're on. You can change it at <b>chrome://extensions/shortcuts</b>.</dd>
+      </dl>
+      <p class="quiet">You can close this tab.</p>
+    </section>
+  </main>
+</body>
+</html>

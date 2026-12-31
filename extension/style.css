@@ -1,0 +1,59 @@
+/* The same colours and corners as the app. The names match the ones in its App.axaml. */
+:root {
+  color-scheme: dark light;
+  --panel: #262626;
+  --stage: #1c1c1c;
+  --field: #353535;
+  --text: #ffffff;
+  --quiet: #ababab;
+  --danger: #ff9c91;
+  --accent: #1a6fc4;
+  --accent-hover: #1f77cf;
+  --accent-pressed: #145ba3;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --panel: #efefef;
+    --stage: #ffffff;
+    --field: #dedede;
+    --text: #1a1a1a;
+    --quiet: #5a5a5a;
+    --danger: #b3261e;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: var(--panel);
+  color: var(--text);
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+
+.quiet { color: var(--quiet); font-size: 13px; }
+.error { color: var(--danger); }
+
+button {
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #ffffff;
+  font: 600 14px "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 150ms, transform 160ms var(--ease-out);
+}
+button:hover { background: var(--accent-hover); }
+button:active { background: var(--accent-pressed); transform: scale(0.97); }
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+button:disabled { background: var(--field); color: var(--quiet); cursor: default; transform: none; }
+button.done:disabled { background: var(--accent); color: #ffffff; }
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+  button:active { transform: none; }
+}

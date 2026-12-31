@@ -48,6 +48,8 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="CornerRadius" Value="4" />
     </Style>
+    <!-- The theme makes accent buttons blue. Rider only recognises the class if it's also used here. -->
+    <Style Selector="Button.accent"><Setter Property="FontWeight" Value="SemiBold" /></Style>
     <Style Selector="Button"><Setter Property="RenderTransform" Value="scale(1)" /></Style>
     <Style Selector="Button:pressed"><Setter Property="RenderTransform" Value="scale(0.97)" /></Style>
     <Style Selector="Button.quiet">

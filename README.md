@@ -11,6 +11,7 @@ A Windows desktop app for [yt-dlp](https://github.com/yt-dlp/yt-dlp), built with
 - Pauses and resumes downloads, and cleans up after cancelled ones
 - Offers best quality, 1080p, MP3, or your own mix of resolution, codec, file type and yt-dlp options
 - Has a dark and a light theme
+- Opens links straight from Chrome, with the [extension](extension/README.md) in this repository
 
 ## Run it from source
 
@@ -25,12 +26,29 @@ To make a `ReDownload.exe` that also runs on computers without .NET, run `dotnet
 
 Some sites need your login. For those, export your cookies in Netscape format and choose the file under Settings. A cookies file works like a password, so never share it or commit it. Git ignores the `tools` folder for that reason.
 
+## Connect it to Chrome
+
+The [extension](extension/README.md) adds **Open in ReDownload** to Chrome's toolbar and right-click menu. Open ReDownload once, then load the `extension` folder in Chrome. Its README has the steps.
+
+If you move the app to another folder, start it once so that Chrome can find it again.
+
 ## How it's built
 
 | Folder | What's in it |
 | --- | --- |
 | `src/Core` | Building yt-dlp commands, running them and reading their output. It doesn't know there is a window. |
 | `src/App` | The Avalonia interface, using MVVM with CommunityToolkit.Mvvm. |
+| `extension` | The Chrome extension, in plain JavaScript. |
+
+A link from Chrome travels like this:
+
+```
+extension → Chrome → BrowserBridge → SingleInstance → MainViewModel.OpenLink
+```
+
+- **`BrowserBridge`** is `ReDownload.exe` started by Chrome without a window. It takes one link, passes it on and quits.
+- **`BrowserConnection`** tells Chrome where the app is and which extension may use it.
+- **`SingleInstance`** keeps the app to one window. A second start hands its link to the first.
 
 `Motion.axaml` holds every animation. The app leaves it out when animations are turned off in Windows.
 
@@ -38,11 +56,19 @@ Some sites need your login. For those, export your cookies in Netscape format an
 
 ReDownload has no account, server, ads or analytics. It connects to the site you paste a link from and to wherever that site keeps its video and picture. Your settings stay on your computer, in `%AppData%\ReDownload\settings.json`.
 
+The app also tells Chrome where it is, so the extension can open it. For that it writes `%LocalAppData%\ReDownload\browser-bridge.json` and one registry entry each time it starts. To remove both after you delete the app, delete that file and run:
+
+```
+reg delete "HKCU\Software\Google\Chrome\NativeMessagingHosts\redownload.bridge" /f
+```
+
+The extension has its own [privacy page](extension/PRIVACY.md).
+
 ## Use it responsibly
 
 Download only videos that you own, that are in the public domain or openly licensed, or that you otherwise have permission to download. You are responsible for following copyright law and the terms of the site you use. ReDownload does not remove DRM.
 
-ReDownload is an independent project. It is not affiliated with yt-dlp, FFmpeg or any video site.
+ReDownload is an independent project. It is not affiliated with yt-dlp, FFmpeg, Google or any video site.
 
 ## Licence
 

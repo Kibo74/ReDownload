@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
@@ -134,7 +135,7 @@ public sealed partial class MainViewModel
         else if (_lookupCancel is { } lookup && _pictureUrl is not null) _ = LoadPictureAsync(lookup.Token);
     }
 
-    private static bool IsLink(string text) =>
+    public static bool IsLink([NotNullWhen(true)] string? text) =>
         Uri.TryCreate(text, UriKind.Absolute, out var link) && link.Scheme is ("http" or "https");
 
     partial void OnStartTextChanged(string? value) => SyncTimeline();

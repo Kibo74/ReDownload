@@ -44,10 +44,10 @@
             <SolidColorBrush x:Key="Accent" Color="#1A6FC4" />
             <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF" />
             <SolidColorBrush x:Key="AccentButtonBackground" Color="#1A6FC4" />
-            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#2A80D6" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#1F77CF" />
             <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#145BA3" />
             <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#1A6FC4" />
-            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#2A80D6" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#1F77CF" />
             <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#145BA3" />
             <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#FFFFFF" />
             <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#FFFFFF" />

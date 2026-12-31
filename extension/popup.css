@@ -1,0 +1,18 @@
+body { width: 320px; }
+main { padding: 18px; }
+
+h1 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  /* Two lines at most */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+#address { margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button { width: 100%; margin: 16px 0 10px; }

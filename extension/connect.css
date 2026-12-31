@@ -1,0 +1,14 @@
+body { background: var(--stage); font-size: 16px; }
+main { max-width: 540px; margin: 0 auto; padding: 12vh 24px 48px; }
+
+h1 { margin: 24px 0 10px; font-size: 28px; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+h1:focus { outline: none; }
+
+ol { margin: 24px 0 28px; padding-left: 22px; }
+li { padding: 5px 0 5px 6px; }
+li::marker { color: var(--quiet); font-variant-numeric: tabular-nums; }
+#note { min-height: 20px; margin-top: 12px; }
+
+dl { margin: 22px 0 28px; }
+dt { margin-top: 16px; font-weight: 600; }
+dd { margin: 0; color: var(--quiet); }

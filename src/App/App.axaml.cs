@@ -31,7 +31,11 @@ public partial class App : Application
             desktop.MainWindow = window;
 
             // ReDownload.exe https://... opens with that link filled in
-            if (desktop.Args is [var link, ..]) model.OpenLink(link);
+            if (desktop.Args is [var link, ..])
+            {
+                model.OpenLink(link);
+                window.Opened += (_, _) => window.BringToFront();
+            }
 
             // Starting the app again sends the link here instead of opening a second window
             _ = Program.Instance?.ListenAsync(link => Dispatcher.UIThread.Post(() =>

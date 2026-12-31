@@ -12,6 +12,13 @@ class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        // Chrome starts the app like this to hand over a link. That start never shows a window.
+        if (BrowserBridge.IsStartedByBrowser(args))
+        {
+            BrowserBridge.Run(args[0]);
+            return;
+        }
+
         using var instance = new SingleInstance();
         if (!instance.IsFirst)
         {
@@ -19,6 +26,7 @@ class Program
             return;
         }
 
+        if (OperatingSystem.IsWindows()) BrowserConnection.Register();
         Instance = instance;
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }

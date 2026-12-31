@@ -14,6 +14,7 @@ namespace ReDownload;
 /// </summary>
 internal sealed class SingleInstance : IDisposable
 {
+    private const string MutexName = @"Local\ReDownload";
     private const int MaxLength = 8192;
     private static readonly string PipeName = $"ReDownload-{Environment.UserName}";
 
@@ -22,26 +23,39 @@ internal sealed class SingleInstance : IDisposable
 
     public SingleInstance()
     {
-        _mutex = new Mutex(initiallyOwned: true, @"Local\ReDownload", out var isFirst);
+        _mutex = new Mutex(initiallyOwned: true, MutexName, out var isFirst);
         IsFirst = isFirst;
     }
 
     public bool IsFirst { get; }
 
+    /// <summary>Whether a window is open, without becoming the first instance yourself.</summary>
+    public static bool IsRunning
+    {
+        get
+        {
+            if (!Mutex.TryOpenExisting(MutexName, out var mutex)) return false;
+            mutex.Dispose();
+            return true;
+        }
+    }
+
     /// <summary>Sends a link to the window that's already open. An empty one only brings it to the front.</summary>
-    public static void Send(string link)
+    /// <returns>False if the window didn't take it.</returns>
+    public static bool Send(string link)
     {
         try
         {
             using var pipe = new NamedPipeClientStream(".", PipeName, PipeDirection.Out, PipeOptions.CurrentUserOnly);
-            pipe.Connect(3000);
+            pipe.Connect(5000); // it may still be starting
             // Windows lets only the program you just started take the front, so pass that right on
             if (OperatingSystem.IsWindows()) AllowSetForegroundWindow(AnyProcess);
             pipe.Write(Encoding.UTF8.GetBytes(link));
+            return true;
         }
         catch (Exception e) when (e is IOException or TimeoutException or UnauthorizedAccessException)
         {
-            // The other window is just closing
+            return false; // the other window is just closing
         }
     }
 
