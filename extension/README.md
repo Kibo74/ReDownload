@@ -8,7 +8,7 @@ Opens a web page or a link in the [ReDownload](../README.md) app for Windows, wi
 
 You need Chrome 116 or newer and the ReDownload app. The extension isn't in the Chrome Web Store, so you load it yourself:
 
-1. Download this repository (**Code > Download ZIP**) and unpack it somewhere it can stay. Chrome reads the files from that folder every time it starts.
+1. If you installed ReDownload from a release, the `extension` folder is already next to the app. Otherwise download this repository (**Code > Download ZIP**) and unpack it somewhere it can stay. Chrome reads the files from that folder every time it starts.
 2. Open `chrome://extensions` and turn on **Developer mode** in the top right corner.
 3. Click **Load unpacked** and choose the `extension` folder.
 4. Open ReDownload once, so Chrome knows where it is. If you move the app later, open it once more.

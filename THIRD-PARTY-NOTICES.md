@@ -58,9 +58,11 @@ SOFTWARE.
 | [Avalonia](https://github.com/AvaloniaUI/Avalonia), including its Desktop and Fluent2 packages | MIT |
 | [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | MIT |
 
-## Not included, you download them yourself
+## Not included, downloaded separately
+
+ReDownload can download these from their official GitHub pages when you ask it to. They are separate programs with their own licences.
 
 | Program | Licence |
 | --- | --- |
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | The source is under the Unlicense. The released `yt-dlp.exe` contains GPLv3+ code, so it is under GPLv3+. |
-| [FFmpeg](https://ffmpeg.org/legal.html) | LGPL or GPL, depending on the build |
+| [FFmpeg](https://ffmpeg.org/legal.html) | The build that ReDownload downloads is under GPLv3. Others are LGPL or GPL. |

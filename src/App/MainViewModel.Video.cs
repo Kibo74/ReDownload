@@ -76,11 +76,16 @@ public sealed partial class MainViewModel
     // The toolkit calls these On...Changed methods whenever the property changes
     partial void OnUrlChanged(string oldValue, string newValue)
     {
-        _lookupCancel?.Cancel();
-        _lookupCancel = new CancellationTokenSource();
         // Someone typing adds one character at a time, so wait until they stop. A pasted link is complete.
         var isTyping = Math.Abs(newValue.Length - oldValue.Length) <= 1;
-        _lookupTask = LookUpAsync(newValue.Trim(), isTyping ? 400 : 0, _lookupCancel.Token);
+        LookUp(isTyping ? 400 : 0);
+    }
+
+    private void LookUp(int delay = 0)
+    {
+        _lookupCancel?.Cancel();
+        _lookupCancel = new CancellationTokenSource();
+        _lookupTask = LookUpAsync(Url.Trim(), delay, _lookupCancel.Token);
     }
 
     private async Task LookUpAsync(string url, int delay, CancellationToken cancel)
@@ -92,8 +97,8 @@ public sealed partial class MainViewModel
         IsDone = false;
         DurationSeconds = 0;
         StartText = EndText = null;
-        SetStatus("Paste a link to start.");
-        IsLookingUp = IsLink(url);
+        SetStatus(NeedsTools ? "Get yt-dlp and ffmpeg first." : "Paste a link to start.");
+        IsLookingUp = IsLink(url) && !NeedsTools;
         if (!IsLookingUp) return;
 
         try

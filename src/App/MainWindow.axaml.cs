@@ -69,7 +69,7 @@ public partial class MainWindow : Window
     {
         base.OnClosing(e);
         Model.SaveSettings();
-        if (Model.State == DownloadState.Idle && !Model.IsLookingUp) return;
+        if (Model is { State: DownloadState.Idle, IsLookingUp: false, IsGettingTools: false }) return;
 
         e.Cancel = true; // stay open until the cleanup is done
         if (_closing) return;

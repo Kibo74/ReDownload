@@ -148,11 +148,28 @@
                     <Border CornerRadius="2" ClipToBounds="True">
                         <Panel>
                             <Border Classes="skeleton" IsVisible="{Binding IsPictureLoading}" />
-                            <TextBlock Classes="label" Text="{Binding PreviewText}"
+                            <TextBlock Classes="label" Text="{Binding PreviewText}" IsVisible="{Binding !NeedsTools}"
                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
                             <Image Classes="picture" Classes.loaded="{Binding Thumbnail, Converter={x:Static ObjectConverters.IsNotNull}}"
                                    AutomationProperties.Name="{Binding VideoTitle}" Source="{Binding Thumbnail}" Stretch="UniformToFill"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <!-- Only on a new computer -->
+                            <StackPanel IsVisible="{Binding NeedsTools}" Width="380" Spacing="12" VerticalAlignment="Center">
+                                <TextBlock Text="ReDownload needs two programs" FontSize="18" FontWeight="SemiBold" />
+                                <TextBlock Classes="label" TextWrapping="Wrap"
+                                           Text="yt-dlp downloads the videos, and ffmpeg joins and cuts them. Both are free and come from yt-dlp's GitHub pages, about 120&#160;MB together." />
+                                <Panel Margin="0,4,0,0" HorizontalAlignment="Left">
+                                    <Button Classes="accent" Content="Download yt-dlp and ffmpeg" Command="{Binding GetToolsCommand}"
+                                            IsVisible="{Binding !IsGettingTools}" />
+                                    <Button Content="Cancel" Command="{Binding GetToolsCancelCommand}" IsVisible="{Binding IsGettingTools}" />
+                                </Panel>
+                                <!-- The fixed height keeps the button in place when this appears -->
+                                <StackPanel Height="40" Spacing="12">
+                                    <ProgressBar AutomationProperties.Name="Progress" Foreground="{StaticResource Accent}"
+                                                 Value="{Binding ToolsPercent}" IsVisible="{Binding IsGettingTools}" />
+                                    <TextBlock Classes="label numbers" Classes.error="{Binding IsToolsError}" Text="{Binding ToolsText}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </StackPanel>
                             <ListBox x:Name="LogList" ItemsSource="{Binding Log}" IsVisible="{Binding ShowLog}"
                                      Background="{DynamicResource Panel}" FontSize="12">
                                 <ListBox.Styles>
